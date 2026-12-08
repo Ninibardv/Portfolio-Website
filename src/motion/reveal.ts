@@ -36,3 +36,27 @@ export const stampIn: Variants = {
   hidden: { opacity: 0, scale: 1.8 },
   shown: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 420, damping: 18, delay: 0.25 } },
 };
+
+type From = { opacity?: number; x?: number; y?: number; scale?: number; rotate?: number };
+
+/**
+ * Props for an element that enters once `on` turns true (e.g. from useInView
+ * on its section), starting from `from`. For elements that already drive their
+ * own `animate` (hover, tearing…) and so can't take variant labels.
+ */
+export function enterWhen(on: boolean, from: From, delay = 0) {
+  const rest = Object.fromEntries(
+    Object.keys(from).map((k) => [k, k === 'opacity' || k === 'scale' ? 1 : 0]),
+  ) as From;
+  return {
+    initial: false as const,
+    animate: on ? rest : from,
+    transition: {
+      type: 'spring' as const,
+      stiffness: 110,
+      damping: 16,
+      delay,
+      opacity: { duration: 0.55, delay },
+    },
+  };
+}

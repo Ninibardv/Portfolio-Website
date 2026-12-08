@@ -6,7 +6,6 @@ import PageMeta from '../../components/layout/PageMeta';
 import PageShell from '../../components/layout/PageShell';
 import TearOffFlyer from '../../components/contact/TearOffFlyer';
 import Letter from '../../components/contact/Letter';
-import Reveal from '../../components/motion/Reveal';
 import { RevealWords } from '../../components/motion/RevealWords';
 import { revealStagger, revealUp, stampIn } from '../../motion/reveal';
 import s from '../../components/contact/contact.module.css';
@@ -42,10 +41,10 @@ export default function Contact() {
         </motion.div>
       </motion.section>
 
-      <Reveal className={s.columns} amount={0.1}>
+      <div className={s.columns}>
         <TearOffFlyer />
         <Letter />
-      </Reveal>
+      </div>
 
       <footer className={s.footer}>
         <span>© 2026 {site.name}</span>

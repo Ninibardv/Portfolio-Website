@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
+import { enterWhen } from '../../motion/reveal';
 import { BELOW_SM, useMediaQuery } from '../../hooks/useMediaQuery';
 import { contactTabs, flyer } from '../../content/contact';
 import type { ContactTab } from '../../content/contact';
@@ -50,6 +51,11 @@ export default function TearOffFlyer() {
   };
 
   const phone = useMediaQuery(BELOW_SM);
+  // Entrance: the flyer is pinned up, then its tabs show under it.
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useInView(root, { once: true, amount: 0.2 });
+  // On load the columns are already in view: let the hero land first.
+  const at = (d: number) => 0.5 + d * 1.3;
   const toastSlot = (
     <div role="status" aria-live="polite" className={s.toastSlot}>
       <AnimatePresence>
@@ -71,14 +77,14 @@ export default function TearOffFlyer() {
   );
 
   return (
-    <div className={s.column}>
-      <div className={s.colHead}>
+    <div ref={root} className={s.column}>
+      <motion.div className={s.colHead} {...enterWhen(seen, { opacity: 0, y: 16 }, at(0))}>
         <span className={s.lbl}>Quick way</span>
         <span className={s.handNote}>take a tab ↓</span>
-      </div>
+      </motion.div>
 
-      <div className={s.flyer}>
-        <span aria-hidden="true" className={s.pin} />
+      <motion.div className={s.flyer} {...enterWhen(seen, { opacity: 0, y: -40, rotate: 4, scale: 1.05 }, at(0.15))}>
+        <motion.span aria-hidden="true" className={s.pin} {...enterWhen(seen, { opacity: 0, scale: 2.2 }, at(0.55))} />
         <div className={s.flyerSheet}>
           <span className={s.flyerLabel}>{flyer.label}</span>
           <span className={s.flyerTitle}>
@@ -89,7 +95,7 @@ export default function TearOffFlyer() {
           <span className={s.flyerBody}>{flyer.body}</span>
         </div>
 
-        <div className={s.tabs}>
+        <motion.div className={s.tabs} {...enterWhen(seen, { opacity: 0, y: -14 }, at(0.7))}>
           {contactTabs.map((tab, i) =>
             torn.includes(i) ? (
               <div key={tab.kind} aria-hidden="true" className={s.stub} />
@@ -106,16 +112,22 @@ export default function TearOffFlyer() {
               />
             ),
           )}
-        </div>
+        </motion.div>
 
         {/* Phones: the toast is pinned to the bottom of the viewport, so it
             can't live inside the rotated flyer (that would trap position: fixed). */}
         {phone ? createPortal(toastSlot, document.body) : toastSlot}
-      </div>
+      </motion.div>
 
-      <button type="button" className={s.restock} onClick={() => setTorn([])} disabled={!torn.length}>
+      <motion.button
+        type="button"
+        className={s.restock}
+        onClick={() => setTorn([])}
+        disabled={!torn.length}
+        {...enterWhen(seen, { opacity: 0 }, at(0.9))}
+      >
         {torn.length ? 'put the tabs back' : 'tabs copy or open each contact'}
-      </button>
+      </motion.button>
     </div>
   );
 }

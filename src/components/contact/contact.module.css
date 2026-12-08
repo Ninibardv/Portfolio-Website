@@ -117,7 +117,7 @@
 .flyer {
   position: relative;
   margin: 0 6px;
-  transform: rotate(-.8deg);
+  rotate: -.8deg; /* standalone, so the entrance composes */
   filter: drop-shadow(0 22px 28px rgba(40,25,15,.22)) drop-shadow(0 2px 3px rgba(40,25,15,.12));
 }
 
@@ -334,7 +334,7 @@
   gap: 22px;
   background: var(--paper-light);
   background-image: repeating-linear-gradient(var(--paper-light) 0 39px, #EAE3D6 39px 40px);
-  transform: rotate(-1deg);
+  rotate: -1deg; /* standalone, so the entrance composes */
   box-shadow: 0 18px 36px -20px rgba(0,0,0,.45);
 }
 

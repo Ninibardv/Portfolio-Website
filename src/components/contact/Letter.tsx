@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
+import { enterWhen } from '../../motion/reveal';
 import { contactTabs, defaultTopic, formspreeId, letter, topics } from '../../content/contact';
 import { easeOut } from '../../motion/springs';
 import s from './contact.module.css';
@@ -30,6 +31,12 @@ export default function Letter() {
   const [topic, setTopic] = useState(defaultTopic);
   const [status, setStatus] = useState<Status>('idle');
   const current = topics.find((t) => t.label === topic) ?? topics[0];
+  // Entrance: labels one by one, the envelope rises, the letter slides up out
+  // of it, then the seal is pressed on.
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useInView(root, { once: true, amount: 0.2 });
+  // On load the columns are already in view: let the hero land first.
+  const at = (d: number) => 0.5 + d * 1.3;
 
   const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -60,11 +67,11 @@ export default function Letter() {
   };
 
   return (
-    <div className={s.column} style={{ flex: '1 1 520px' }}>
-      <div className={s.colHead}>
+    <div ref={root} className={s.column} style={{ flex: '1 1 520px' }}>
+      <motion.div className={s.colHead} {...enterWhen(seen, { opacity: 0, y: 16 }, at(0.1))}>
         <span className={s.lbl}>Or write me a letter</span>
         <span className={s.handNote}>pick a label first</span>
-      </div>
+      </motion.div>
 
       <AnimatePresence mode="wait" initial={false}>
         {status === 'sent' ? (
@@ -94,15 +101,15 @@ export default function Letter() {
         ) : (
           <motion.div key="write" className={s.write} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className={s.topics} role="group" aria-label="What's it about?">
-              {topics.map((t) => (
+              {topics.map((t, i) => (
                 <motion.button
                   key={t.label}
                   type="button"
                   className={`${s.topic} ${t.label === topic ? s.topicOn : ''}`}
                   aria-pressed={t.label === topic}
                   onClick={() => setTopic(t.label)}
-                  whileHover={{ y: -3, rotate: -1 }}
-                  transition={{ duration: 0.4, ease: easeOut }}
+                  {...enterWhen(seen, { opacity: 0, y: 18 }, at(0.2 + i * 0.07))}
+                  whileHover={{ y: -3, rotate: -1, transition: { duration: 0.4, ease: easeOut } }}
                 >
                   <span aria-hidden="true" className={s.eyelet} />
                   {t.label}
@@ -110,8 +117,13 @@ export default function Letter() {
               ))}
             </div>
 
-            <div className={s.envelopeWrap}>
-              <form id="letter" className={s.paper} onSubmit={send}>
+            <motion.div className={s.envelopeWrap} {...enterWhen(seen, { opacity: 0, y: 60 }, at(0.4))}>
+              <motion.form
+                id="letter"
+                className={s.paper}
+                onSubmit={send}
+                {...enterWhen(seen, { y: 140 }, at(0.75))}
+              >
                 <motion.div
                   key={topic}
                   aria-hidden="true"
@@ -143,16 +155,22 @@ export default function Letter() {
                 </label>
                 {/* Honeypot for Formspree spam filtering. */}
                 <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="visually-hidden" aria-hidden="true" />
-              </form>
+              </motion.form>
 
               <div className={s.envelopeFront}>
-                <button type="submit" form="letter" className={s.seal} disabled={status === 'sending'}>
+                <motion.button
+                  type="submit"
+                  form="letter"
+                  className={s.seal}
+                  disabled={status === 'sending'}
+                  {...enterWhen(seen, { opacity: 0, scale: 1.6 }, at(1.05))}
+                >
                   {status === 'sending' ? 'Sealing…' : 'Seal & send'}
                   <Heart />
-                </button>
+                </motion.button>
               </div>
               <div aria-hidden="true" className={s.envelopeBack} />
-            </div>
+            </motion.div>
 
             {status === 'error' && (
               <p role="alert" className={s.error}>
