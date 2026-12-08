@@ -459,38 +459,49 @@
 
   .ruled, .grid { padding-bottom: 24px; }
 
-  .row {
-    display: flex;
-    align-items: flex-start;
-    padding-top: 8px;
-  }
-
-  .polaroid {
-    flex: 0 0 auto;
-    width: min(250px, 44%);
-    rotate: 2deg;
-  }
-
-  /* Overlaps the polaroid a little, like it was dropped on top. */
-  .record {
-    flex: none;
-    margin-left: -16px;
-    margin-top: 40px;
-    zoom: .8;
-  }
-
-  .sleeve { transform: rotate(-2deg); }
-
-  /* Under the notebook; its cable reaches back up onto it. Body/label
-     shifted so the whole pad sits inside the column. */
-  .gamepad {
-    width: 100%;
-    max-width: 380px;
-    height: 200px;
+  /* Cluster under the notebook: fixed 520 × 456 stage scaled by JS. The
+     gamepad has the top row, its cable plugged into the notebook; the
+     polaroid and the record share the row below. */
+  .clusterWrap {
+    position: relative;
+    z-index: 2;
     margin-top: -36px;
+  }
+
+  /* Absolute, so its unscaled 520px width never widens the column. */
+  .cluster {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 520px;
+    height: 456px;
+    margin-left: -260px;
+    transform-origin: top center;
+  }
+
+  .cluster .obj { position: absolute; }
+
+  .cluster .gamepad {
+    left: 226px;
+    top: -74px;
     rotate: -4deg;
   }
-  .padInner { left: 160px; top: -90px; right: auto; bottom: auto; width: 270px; height: 150px; }
+
+  .cluster .polaroid {
+    left: 0;
+    top: 236px;
+    rotate: -4deg;
+  }
+
+  .cluster .record {
+    left: 232px;
+    top: 252px;
+    right: auto;
+    scale: .8;
+    transform-origin: 0 0;
+  }
+
+  .sleeve { transform: rotate(-3deg); }
 }
 
 @media (max-width: 599px) {
@@ -505,8 +516,4 @@
   .ruled { border-radius: 6px 6px 0 0; }
   .grid { border-radius: 0 0 6px 6px; padding-left: 44px; }
   .grid svg { width: 60%; }
-
-  .polaroidCaption { font-size: 20px; line-height: 1.2; padding: 8px 0 10px; }
-  .gamepad { zoom: .82; margin-top: -24px; }
-  .record { zoom: .55; margin-top: 60px; }
 }

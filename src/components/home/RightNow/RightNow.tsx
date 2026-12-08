@@ -10,8 +10,15 @@ import s from './RightNow.module.css';
 /** The collage is drawn on a fixed 894 × 520 desk (its size at 1440px) and scaled to fit. */
 const DESK_W = 894;
 const DESK_H = 520;
+/**
+ * Under 900px the notebook goes full width and the other three objects sit
+ * under it on a smaller 520 × 456 cluster, scaled the same way (up to 1.25×
+ * on tablets).
+ */
+const CLUSTER_W = 520;
+const CLUSTER_H = 456;
 
-function useDeskScale(enabled: boolean) {
+function useStageScale(width: number, max: number, enabled: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -19,11 +26,11 @@ function useDeskScale(enabled: boolean) {
     const el = ref.current;
     if (!el || !enabled) return;
     const ro = new ResizeObserver(([entry]) => {
-      setScale(Math.min(1, entry.contentRect.width / DESK_W));
+      setScale(Math.min(max, entry.contentRect.width / width));
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [enabled]);
+  }, [width, max, enabled]);
 
   return { ref, scale };
 }
@@ -160,7 +167,8 @@ function Gamepad() {
 /** Home: what's on my desk right now — notebook, book, record, gamepad. */
 export default function RightNow() {
   const compact = useMediaQuery(BELOW_MD);
-  const { ref, scale } = useDeskScale(!compact);
+  const { ref, scale } = useStageScale(DESK_W, 1, !compact);
+  const cluster = useStageScale(CLUSTER_W, 1.25, compact);
   const collage = useRef<HTMLDivElement>(null);
   const inView = useInView(collage, { amount: 0.4 });
 
@@ -205,11 +213,23 @@ export default function RightNow() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <Notebook />
-          <Gamepad />
-          <div className={s.row}>
-            <Reading />
-            <Record />
-          </div>
+          {compact ? (
+            <div ref={cluster.ref} className={s.clusterWrap} style={{ height: CLUSTER_H * cluster.scale }}>
+              <div className={s.cluster} style={{ scale: String(cluster.scale) }}>
+                <Reading />
+                <Gamepad />
+                <Record />
+              </div>
+            </div>
+          ) : (
+            <>
+              <Gamepad />
+              <div className={s.row}>
+                <Reading />
+                <Record />
+              </div>
+            </>
+          )}
         </motion.div>
       </div>
     </section>

@@ -97,7 +97,7 @@ export const stackIntro = {
 export const teaser = {
   title: "and that's",
   titleAccent: 'a wrap.',
-  note: "thanks for opening my folders! let's make something together →",
+  note: "thanks for opening my folders! let's make something together",
   link: 'write me a letter →',
 };
 
