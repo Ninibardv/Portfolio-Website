@@ -10,7 +10,8 @@ export const cvHeader = {
   roleAfter: 'frontend / iOS developer',
   summary:
     '[2–3 sentence summary: years of experience, the kind of products you work on, and what makes you different — designing and building.]',
-  photo: '',
+  /** Source: images-src/cv/nini.jpg. */
+  photo: '/images/cv/nini',
   stamp: ['OPEN TO', 'WORK', '2026'],
 };
 
