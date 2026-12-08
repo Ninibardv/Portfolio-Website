@@ -540,7 +540,8 @@
 
 /* ≥ 900: flyer and letter side by side; below, stacked (hero → flyer → letter). */
 @media (min-width: 900px) {
-  .column { flex: 1 1 0; }
+  /* Mockup bases (460 / 520) kept; no wrap, so both shrink together. */
+  .columns { flex-wrap: nowrap; }
 }
 
 @media (max-width: 899px) {
