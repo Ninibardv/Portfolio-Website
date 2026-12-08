@@ -1,0 +1,30 @@
+.band {
+  position: relative;
+  z-index: 5;
+  background: var(--pink);
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  box-shadow: 0 8px 12px -8px rgba(40,25,15,.45);
+}
+
+.track {
+  display: inline-flex;
+  gap: 40px;
+  padding-right: 40px;
+  animation: marquee 28s linear infinite;
+  font-family: var(--f-display);
+  font-size: 18px;
+  letter-spacing: .02em;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

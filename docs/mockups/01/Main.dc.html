@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio home — folder desk</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFE9DF}
+a{color:#1E1C1A}a:hover{color:#B23A6B}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(1.5deg)}}
+.folder{transition:transform .8s cubic-bezier(.22,1,.36,1);will-change:transform}
+.folder:hover{transform:translateY(-10px)}
+.folder:hover ~ .folder{transform:translateY(160px)}
+.peek{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.folder:hover .peek{transform:translateY(-36px) rotate(var(--r))}
+.desc{opacity:0;transform:translateY(10px);transition:opacity .5s ease .1s,transform .8s cubic-bezier(.22,1,.36,1)}
+.folder:hover .desc{opacity:1;transform:none}
+@media(max-width:760px){.hdr{grid-template-columns:1fr!important}.hdr>*{justify-self:start!important;text-align:left!important;justify-content:flex-start!important}}
+.ph{background:repeating-linear-gradient(135deg,#D6CEC1 0 10px,#CFC6B8 10px 20px)}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1C1A; background: #EFE9DF; background-image: radial-gradient(rgba(60,45,30,.07) 1px, transparent 1px); background-size: 6px 6px; overflow: hidden">
+
+<div style="position: relative; z-index: 5; background: #F2A7C3; border-bottom: 2px solid #1E1C1A; overflow: hidden; white-space: nowrap; padding: 10px 0; box-shadow: 0 8px 12px -8px rgba(40,25,15,.45)">
+<div style="display: inline-flex; gap: 40px; animation: marquee 28s linear infinite; font-family: 'Archivo Black', sans-serif; font-size: 18px; letter-spacing: .02em">
+<span>[YOUR NAME] ✶ PRODUCT DESIGNER ✶ FRONTEND ✶ iOS DEVELOPER ✶</span><span>[YOUR NAME] ✶ PRODUCT DESIGNER ✶ FRONTEND ✶ iOS DEVELOPER ✶</span><span>[YOUR NAME] ✶ PRODUCT DESIGNER ✶ FRONTEND ✶ iOS DEVELOPER ✶</span><span>[YOUR NAME] ✶ PRODUCT DESIGNER ✶ FRONTEND ✶ iOS DEVELOPER ✶</span>
+</div>
+</div>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px">
+
+<header class="hdr" style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1.5px solid rgba(30,28,26,.14); font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: .08em">
+<div>My work<br>into folders</div>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px">
+<a href="#work" style="text-decoration: none">Work</a>
+<a href="CV.dc.html" style="text-decoration: none">About &amp; CV</a>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #1E1C1A; color: #EFE9DF; border-radius: 999px; text-decoration: none">Let's talk</a>
+</nav>
+<div style="justify-self: end; text-align: right">Tbilisi, GE<br>Open to work</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding: 64px 0 140px; position: relative">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; position: relative">
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 34px; transform: rotate(-2deg); color: #3A3631">hi. since you're new here — let me be your tour guide ↓</p>
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 118px); line-height: .92; letter-spacing: -.02em">I design it,<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.12em; letter-spacing: -.01em; color: #B23A6B">then</span> I ship it.</h1>
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #4A453E; text-wrap: pretty">Product designer who also writes the code. I take ideas from first sketch in Figma to a working React site or a native iOS app — and I sweat the transitions in between.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#work" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #1E1C1A; color: #EFE9DF; border-radius: 999px; text-decoration: none; font-weight: 600">Open my folders</a>
+<a href="CV.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 2px solid #1E1C1A; border-radius: 999px; text-decoration: none; font-weight: 600">Download CV (PDF)</a>
+</div>
+</div>
+
+<div style="flex: 0 1 460px; display: flex; justify-content: center; position: relative; padding-top: 0">
+<svg width="120" height="120" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; top: 150px; right: -10px; fill: #B9A8E8; z-index: 0"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"></path></svg>
+<svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; bottom: 30px; left: 6px; fill: #1E1C1A; z-index: 0"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"></path></svg>
+<div style="position: relative; width: 450px; max-width: 100%; margin-top: -180px; z-index: 1; display: flex; flex-direction: column; align-items: center; animation: sway 6s ease-in-out infinite; transform-origin: 50% 0">
+<div aria-hidden="true" style="width: 34px; height: 240px; background: #1E1C1A; border-radius: 0 0 3px 3px; box-shadow: inset 3px 0 0 rgba(255,255,255,.08), inset -3px 0 0 rgba(0,0,0,.35); overflow: hidden; display: flex; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: .18em; color: #F2A7C3; white-space: nowrap; padding: 6px 0">[YOUR NAME] ✶ DESIGN ✶ CODE ✶ [YOUR NAME] ✶</span></div>
+<svg width="48" height="78" viewBox="0 0 48 78" aria-hidden="true" style="position: relative; z-index: 3; margin-top: -6px"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E8A84"></stop><stop offset=".35" stop-color="#F2F0EC"></stop><stop offset=".6" stop-color="#B7B3AC"></stop><stop offset="1" stop-color="#77736D"></stop></linearGradient></defs><rect x="9" y="0" width="30" height="14" rx="3" fill="url(#metal)" stroke="#5E5A54" stroke-width="1"></rect><rect x="20" y="13" width="8" height="9" fill="url(#metal)" stroke="#5E5A54" stroke-width="1"></rect><circle cx="24" cy="30" r="8" fill="none" stroke="url(#metal)" stroke-width="4"></circle><ellipse cx="24" cy="55" rx="10" ry="17" fill="none" stroke="url(#metal)" stroke-width="5"></ellipse><path d="M31 46 L33 60" stroke="#5E5A54" stroke-width="2" stroke-linecap="round"></path></svg>
+<div style="position: relative; z-index: 2; margin-top: -30px; width: 100%; box-sizing: border-box; padding: 0 12px 12px; border-radius: 20px; background: rgba(255,255,255,.32); border: 1.5px solid rgba(255,255,255,.85); box-shadow: 0 28px 44px -20px rgba(40,25,15,.45), inset 0 0 0 1px rgba(30,28,26,.12), inset 0 2px 0 rgba(255,255,255,.9)">
+<div style="height: 46px; display: flex; align-items: center; justify-content: center; gap: 22px; border-bottom: 1.5px solid rgba(30,28,26,.12); margin-bottom: 12px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #EFE9DF; box-shadow: inset 0 1px 2px rgba(0,0,0,.35)"></span>
+<span style="width: 78px; height: 14px; border-radius: 999px; background: #EFE9DF; box-shadow: inset 0 1px 3px rgba(0,0,0,.35)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #EFE9DF; box-shadow: inset 0 1px 2px rgba(0,0,0,.35)"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 20px; pointer-events: none; z-index: 2; background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.38) 42%, rgba(255,255,255,0) 52%, rgba(255,255,255,0) 70%, rgba(255,255,255,.18) 76%, rgba(255,255,255,0) 82%)"></div>
+<div style="background: #F2A7C3; border-radius: 12px; padding: 26px 24px 22px; box-shadow: 0 2px 6px rgba(40,25,15,.18); display: flex; gap: 22px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 12px; flex: 0 0 130px">
+<div style="background: #FBF7F1; padding: 8px; border: 2px dashed #F2A7C3; outline: 6px solid #FBF7F1">
+<div class="ph" style="height: 150px; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 10px; color: #4A453E; text-align: center">[ your<br>b&amp;w photo ]</div>
+</div>
+<div style="height: 34px; background: repeating-linear-gradient(90deg,#1E1C1A 0 2px,transparent 2px 4px,#1E1C1A 4px 7px,transparent 7px 9px,#1E1C1A 9px 10px,transparent 10px 13px)"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="font-family: Caveat, cursive; font-size: 28px; line-height: 1">your new favorite</div>
+<div style="font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: .95; color: #1E1C1A">DESIGNER</div>
+<div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1">&amp; developer</div>
+<div style="margin-top: 10px; font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.6; color: #2A2826">NAME: [YOUR NAME]<br>ROLE: UI/UX · FRONTEND · iOS<br>ISSUED: TBILISI, 2026</div>
+<div style="margin-top: 6px; font-family: Caveat, cursive; font-size: 30px; border-top: 1.5px solid #1E1C1A; padding-top: 4px">[signature]</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="work" style="padding-bottom: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 104px; padding-top: 40px; border-top: 1.5px solid rgba(30,28,26,.14)">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: 1">Pick a <span style="font-style: italic">folder</span>.</h2>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5850">HOVER TO PEEK · CLICK TO OPEN</p>
+</div>
+
+<div style="display: flex; flex-direction: column; padding-bottom: 160px">
+
+<a href="Work-UIUX.dc.html" class="folder" style="display: block; text-decoration: none; color: inherit; position: relative; z-index: 1;">
+<div style="display: flex; justify-content: flex-start"><div style="background: #DCD3C3; border-radius: 16px 16px 0 0; padding: 14px 32px 10px; font-family: 'Space Mono', monospace; font-size: 15px; letter-spacing: .06em; position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 -8px 16px -10px rgba(40,25,15,.4)">01 — PRODUCT DESIGN</div></div>
+<div style="position: relative; background: #DCD3C3; border-radius: 0 20px 20px 20px; height: 300px; box-sizing: border-box; padding: 26px 40px; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 -14px 26px -16px rgba(40,25,15,.45), 0 22px 34px -24px rgba(40,25,15,.4); background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.035));">
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -30px; left: 7%; right: 32%; height: 80px; background: #F4EFE6; border-radius: 6px 6px 0 0; box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -16px; left: 3%; right: 6%; height: 80px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(#FBF7F1 0 13px, #E7E0D4 13px 14px); box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.45)"></div>
+
+<div style="max-width: 420px; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1">
+<div style="font-family: 'Archivo Black', sans-serif; font-size: 34px">UI / UX</div>
+<p class="desc" style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3631">Research, flows, design systems and pixel-level interfaces.</p>
+</div>
+<div style="position: absolute; top: -78px; right: 48px; display: flex; gap: 16px; align-items: flex-start">
+<div class="peek" style="--r: -6deg; transform: rotate(-6deg); background: #FBF7F1; padding: 9px 9px 0; box-shadow: 0 10px 20px -10px rgba(40,25,15,.45)"><div class="ph" style="width: 150px; height: 112px"></div><div style="font-family: Caveat, cursive; font-size: 19px; line-height: 30px; text-align: center">[project 01]</div></div>
+<div class="peek" style="--r: 4deg; transform: rotate(4deg); background: #FBF7F1; padding: 9px 9px 0; box-shadow: 0 10px 20px -10px rgba(40,25,15,.45)"><div class="ph" style="width: 150px; height: 112px"></div><div style="font-family: Caveat, cursive; font-size: 19px; line-height: 30px; text-align: center">[project 02]</div></div>
+<div class="peek" style="--r: -3deg; position: relative; transform: rotate(-3deg); align-self: flex-end; margin-bottom: 26px; background: #FBF7F1; padding: 12px 14px 10px; font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.5; letter-spacing: .06em; box-shadow: 0 8px 16px -10px rgba(40,25,15,.45)"><span aria-hidden="true" style="position: absolute; top: -9px; left: 50%; margin-left: -22px; width: 44px; height: 16px; background: rgba(242,167,195,.8); transform: rotate(-3deg)"></span>[6] PROJECTS<br>OPEN →</div>
+</div>
+</div>
+</a>
+
+<a href="Work-UIUX.dc.html" class="folder" style="display: block; text-decoration: none; color: inherit; position: relative; z-index: 2; margin-top: -180px;">
+<div style="display: flex; justify-content: flex-start; padding-left: 26%"><div style="background: #EBC6CC; border-radius: 16px 16px 0 0; padding: 14px 32px 10px; font-family: 'Space Mono', monospace; font-size: 15px; letter-spacing: .06em; position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 -8px 16px -10px rgba(40,25,15,.4)">02 — FRONTEND</div></div>
+<div style="position: relative; background: #EBC6CC; border-radius: 20px; height: 300px; box-sizing: border-box; padding: 26px 40px; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 -14px 26px -16px rgba(40,25,15,.45), 0 22px 34px -24px rgba(40,25,15,.4); background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.035));">
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -30px; left: 7%; right: 32%; height: 80px; background: #F4EFE6; border-radius: 6px 6px 0 0; box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -16px; left: 3%; right: 6%; height: 80px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(#FBF7F1 0 13px, #E7E0D4 13px 14px); box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.45)"></div>
+
+<div style="max-width: 420px; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1">
+<div style="font-family: 'Archivo Black', sans-serif; font-size: 34px">React &amp; the web</div>
+<p class="desc" style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3631">Interactive sites, motion and component libraries — built from my own designs.</p>
+</div>
+<div style="position: absolute; top: -78px; right: 48px; display: flex; gap: 16px; align-items: flex-start">
+<div class="peek" style="--r: 5deg; transform: rotate(5deg); background: #FBF7F1; padding: 9px 9px 0; box-shadow: 0 10px 20px -10px rgba(40,25,15,.45)"><div class="ph" style="width: 150px; height: 112px"></div><div style="font-family: Caveat, cursive; font-size: 19px; line-height: 30px; text-align: center">[site 01]</div></div>
+<div class="peek" style="--r: -4deg; transform: rotate(-4deg); background: #FBF7F1; padding: 9px 9px 0; box-shadow: 0 10px 20px -10px rgba(40,25,15,.45)"><div class="ph" style="width: 150px; height: 112px"></div><div style="font-family: Caveat, cursive; font-size: 19px; line-height: 30px; text-align: center">[site 02]</div></div>
+<div class="peek" style="--r: 3deg; position: relative; transform: rotate(3deg); align-self: flex-end; margin-bottom: 26px; background: #FBF7F1; padding: 12px 14px 10px; font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.5; letter-spacing: .06em; box-shadow: 0 8px 16px -10px rgba(40,25,15,.45)"><span aria-hidden="true" style="position: absolute; top: -9px; left: 50%; margin-left: -22px; width: 44px; height: 16px; background: rgba(242,167,195,.8); transform: rotate(-3deg)"></span>REACT · MOTION<br>OPEN →</div>
+</div>
+</div>
+</a>
+
+<a href="Work-UIUX.dc.html" class="folder" style="display: block; text-decoration: none; color: inherit; position: relative; z-index: 3; margin-top: -180px;">
+<div style="display: flex; justify-content: flex-end"><div style="background: #C3D0DC; border-radius: 16px 16px 0 0; padding: 14px 32px 10px; font-family: 'Space Mono', monospace; font-size: 15px; letter-spacing: .06em; position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 -8px 16px -10px rgba(40,25,15,.4)">03 — iOS</div></div>
+<div style="position: relative; background: #C3D0DC; border-radius: 20px 0 20px 20px; height: 300px; box-sizing: border-box; padding: 26px 40px; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 -14px 26px -16px rgba(40,25,15,.45), 0 22px 34px -24px rgba(40,25,15,.4); background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.035));">
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -30px; left: 7%; right: 32%; height: 80px; background: #F4EFE6; border-radius: 6px 6px 0 0; box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -16px; left: 3%; right: 6%; height: 80px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(#FBF7F1 0 13px, #E7E0D4 13px 14px); box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.45)"></div>
+
+<div style="max-width: 420px; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1">
+<div style="font-family: 'Archivo Black', sans-serif; font-size: 34px">Native apps</div>
+<p class="desc" style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3631">SwiftUI apps designed and shipped end-to-end. [App names / App Store links]</p>
+</div>
+<div style="position: absolute; top: -78px; left: 46%; display: flex; gap: 16px; align-items: flex-start">
+<div class="peek" style="--r: -5deg; transform: rotate(-5deg); background: #FBF7F1; padding: 9px 9px 0; box-shadow: 0 10px 20px -10px rgba(40,25,15,.45)"><div class="ph" style="width: 96px; height: 150px"></div><div style="font-family: Caveat, cursive; font-size: 19px; line-height: 30px; text-align: center">[app 01]</div></div>
+<div class="peek" style="--r: 4deg; transform: rotate(4deg); background: #FBF7F1; padding: 9px 9px 0; box-shadow: 0 10px 20px -10px rgba(40,25,15,.45)"><div class="ph" style="width: 96px; height: 150px"></div><div style="font-family: Caveat, cursive; font-size: 19px; line-height: 30px; text-align: center">[app 02]</div></div>
+<div class="peek" style="--r: -2deg; position: relative; transform: rotate(-2deg); align-self: flex-end; margin-bottom: 26px; background: #FBF7F1; padding: 12px 14px 10px; font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.5; letter-spacing: .06em; box-shadow: 0 8px 16px -10px rgba(40,25,15,.45)"><span aria-hidden="true" style="position: absolute; top: -9px; left: 50%; margin-left: -22px; width: 44px; height: 16px; background: rgba(242,167,195,.8); transform: rotate(-3deg)"></span>SWIFTUI<br>OPEN →</div>
+</div>
+</div>
+</a>
+
+<div id="about" class="folder" style="position: relative; z-index: 4; margin-top: -180px">
+<div style="display: flex; padding-left: 18%"><div style="background: #2A2826; color: #EFE9DF; border-radius: 16px 16px 0 0; padding: 14px 32px 10px; font-family: 'Space Mono', monospace; font-size: 15px; letter-spacing: .06em; position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 -8px 16px -10px rgba(40,25,15,.4)">04 — ABOUT &amp; CV</div></div>
+<div style="position: relative; background: #2A2826; color: #EFE9DF; border-radius: 20px; padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 48px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 -14px 26px -16px rgba(40,25,15,.5), 0 24px 40px -24px rgba(40,25,15,.5)">
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -30px; left: 40%; right: 8%; height: 80px; background: #F4EFE6; border-radius: 6px 6px 0 0; box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; z-index: -1; top: -16px; left: 30%; right: 3%; height: 80px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(#FBF7F1 0 13px, #E7E0D4 13px 14px); box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25)"></div>
+<div aria-hidden="true" style="position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.08)"></div>
+
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-family: 'Instrument Serif', serif; font-size: 46px; line-height: 1.05">the little kid who drew interfaces <span style="font-style: italic; color: #F2A7C3">grew up to build them.</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D8D1C5; max-width: 520px">[Your short story — where you started, what you love making, what you're looking for next.]</p>
+</div>
+<div id="cv" style="flex: 0 1 380px; background: #FBF7F1; color: #1E1C1A; padding: 24px 26px; transform: rotate(2deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 10px; font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.7">
+<div style="display: flex; justify-content: space-between; border-bottom: 1.5px solid #1E1C1A; padding-bottom: 8px; font-weight: 700"><span>FILE NO. 001</span><span>CV</span></div>
+<div>EXPERIENCE ........ [years]<br>TOOLS ............. Figma, React, TS, SwiftUI<br>EDUCATION ......... [school]<br>LANGUAGES ......... KA · EN · [—]</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="CV.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #1E1C1A; color: #FBF7F1; border-radius: 999px; text-decoration: none; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px">Open full CV →</a><a href="CV.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #F2A7C3; border-radius: 999px; text-decoration: none; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px">Download PDF</a></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="contact" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; padding: 56px 0 140px; border-top: 1.5px solid rgba(30,28,26,.14)">
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: .9; letter-spacing: -.03em">and that's<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">a wrap.</span></h2>
+<div style="position: relative; width: 400px; max-width: 100%; height: 250px">
+<div style="position: absolute; inset: 0; background: #F2A7C3; border-radius: 8px"></div>
+<div style="position: absolute; left: 30px; right: 30px; top: -40px; height: 170px; background: #FBF7F1; transform: rotate(-3deg); padding: 18px 20px; font-family: Caveat, cursive; font-size: 24px; line-height: 1.25; box-shadow: 0 6px 14px rgba(0,0,0,.12)">thanks for opening my folders! let's make something together →<br><a href="Contact.dc.html">write me a letter →</a></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: #E795B5; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); border-radius: 0 0 8px 8px"></div>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 48px; border-top: 1.5px solid #1E1C1A; font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em">
+<span>© 2026 [YOUR NAME]</span>
+<nav style="display: flex; gap: 24px"><a href="Contact.dc.html">Contact</a><a href="Contact.dc.html">GitHub</a><a href="Contact.dc.html">LinkedIn</a></nav>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
