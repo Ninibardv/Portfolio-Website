@@ -9,6 +9,9 @@ import PageShell from '../../components/layout/PageShell';
 import FilterPills from '../../components/work/FilterPills';
 import FolderCard from '../../components/work/FolderCard';
 import NotFound from '../NotFound';
+import Reveal from '../../components/motion/Reveal';
+import { RevealWords } from '../../components/motion/RevealWords';
+import { revealStagger, revealUp } from '../../motion/reveal';
 import styles from './Work.module.css';
 
 type FilterKey = 'all' | ProjectKind;
@@ -34,30 +37,44 @@ export default function Work() {
   return (
     <PageShell>
       <PageMeta title={`${category.short} projects`} description={`Projects from the ${category.short} folder — ${category.intro}`} />
-      <div className={styles.intro}>
+      <motion.div className={styles.intro} variants={revealStagger(0.12, 0.1)} initial="hidden" animate="shown">
         <div className={styles.introText}>
-          <Link to="/#work" className={styles.crumb}>
-            ← ALL FOLDERS / {category.number} {category.label}
-          </Link>
-          <h1 className={styles.title}>
-            Projects <em>tucked</em> inside
+          <motion.div variants={revealUp}>
+            <Link to="/#work" className={styles.crumb}>
+              ← ALL FOLDERS / {category.number} {category.label}
+            </Link>
+          </motion.div>
+          <motion.h1
+            className={styles.title}
+            variants={revealStagger(0.06)}
+            aria-label={`Projects tucked inside my ${category.short} folder`}
+          >
+            <RevealWords text="Projects" /> <RevealWords text="tucked" em /> <RevealWords text="inside" />
             <br />
-            my {category.short} folder
-          </h1>
+            <RevealWords text={`my ${category.short} folder`} />
+          </motion.h1>
         </div>
-        <p className={styles.lead}>{category.intro}</p>
-      </div>
+        <motion.p className={styles.lead} variants={revealUp}>{category.intro}</motion.p>
+      </motion.div>
 
-      <FilterPills options={options} value={active} onChange={setFilter} />
+      <Reveal>
+        <FilterPills options={options} value={active} onChange={setFilter} />
+      </Reveal>
 
       <motion.div layout className={styles.grid}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((p) => (
+        {/* Cards rise in one after another on arrival and when the filter changes. */}
+        <AnimatePresence mode="popLayout">
+          {shown.map((p, i) => (
             <motion.div
               key={p.slug}
               layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.25 + i * 0.07 },
+              }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.35 }}
             >
@@ -67,6 +84,7 @@ export default function Work() {
         </AnimatePresence>
       </motion.div>
 
+      <Reveal>
       <nav className={styles.others} aria-label="Other folders">
         <span className={styles.othersLabel}>OTHER FOLDERS</span>
         <div className={styles.tabs}>
@@ -78,6 +96,7 @@ export default function Work() {
           <Link to="/cv" className={`${styles.tab} ${styles.tabDark}`}>04 — CV</Link>
         </div>
       </nav>
+      </Reveal>
     </PageShell>
   );
 }

@@ -2,21 +2,29 @@ import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { jobs } from '../../content/cv';
 import { easeOut } from '../../motion/springs';
+import { revealStagger, revealUp } from '../../motion/reveal';
+import { RevealWords } from '../motion/RevealWords';
 import s from './cv.module.css';
 
 /** Dashed vertical line; each job is a paper card with a coloured date tab. */
 export default function ExperienceTimeline() {
   return (
     <section className={s.experience}>
-      <div className={s.sectionHead}>
+      <motion.div
+        className={s.sectionHead}
+        variants={revealStagger(0.1)}
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.6 }}
+      >
         <div className={s.stack14}>
-          <span className={s.lbl}>01 — Experience</span>
-          <h2 className={s.h2}>
-            Where I've <em>worked</em>
-          </h2>
+          <motion.span className={s.lbl} variants={revealUp}>01 — Experience</motion.span>
+          <motion.h2 className={s.h2} variants={revealStagger(0.08)} aria-label="Where I've worked">
+            <RevealWords text="Where I've" /> <RevealWords text="worked" em />
+          </motion.h2>
         </div>
-        <span className={s.lbl}>Newest first</span>
-      </div>
+        <motion.span className={s.lbl} variants={revealUp}>Newest first</motion.span>
+      </motion.div>
 
       <ol className={s.timeline}>
         {jobs.map((j) => (

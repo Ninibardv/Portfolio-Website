@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
-import { MotionConfig, useReducedMotion } from 'motion/react';
+import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { getLenis, scrollToElement, setLenis } from './smoothScroll';
+import { easeOut } from '../motion/springs';
 
 /** Lenis smooth scroll, off when the visitor asks for reduced motion. */
 function useSmoothScroll() {
@@ -80,13 +81,32 @@ function useScrollMemory() {
   }, [location.key, location.hash, navType]);
 }
 
+// The first page of a visit has its own entrance (hero, badge); only pages
+// reached by navigating in the app fade in.
+let firstPage = true;
+
 export default function Layout() {
   useSmoothScroll();
   useScrollMemory();
+  const { pathname } = useLocation();
+  const initial = firstPage ? false : { opacity: 0, y: 18 };
+
+  useEffect(() => {
+    firstPage = false;
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <Outlet />
+      {/* Keyed by path so each page fades and rises in gently. Portaled
+          fixed elements (menu, toast) are outside this transform. */}
+      <motion.div
+        key={pathname}
+        initial={initial}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: easeOut }}
+      >
+        <Outlet />
+      </motion.div>
     </MotionConfig>
   );
 }

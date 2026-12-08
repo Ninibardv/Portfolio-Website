@@ -112,11 +112,12 @@
   justify-content: center;
 }
 
+/* Tilts use standalone `rotate`, so entrance transforms compose with them. */
 .photo {
   margin: 0;
   padding: 12px 12px 40px;
   background: var(--paper-light);
-  transform: rotate(3deg);
+  rotate: 3deg;
   box-shadow: 0 20px 34px -16px rgba(0,0,0,.7);
 }
 
@@ -139,7 +140,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  transform: rotate(-14deg);
+  rotate: -14deg;
   font-family: var(--f-mono);
   font-weight: 700;
   font-size: 13px;
@@ -341,7 +342,7 @@
 .languages {
   gap: 14px;
   background: var(--note-yellow);
-  transform: rotate(-1.5deg);
+  rotate: -1.5deg;
   box-shadow: 0 14px 26px -20px rgba(0,0,0,.4);
 }
 
@@ -441,7 +442,7 @@
      definite width when the height is measured). */
   .file { grid-template-columns: minmax(0, 1fr); }
   .photoCol { order: -1; justify-self: center; zoom: .72; }
-  .photo { transform: rotate(2deg); }
+  .photo { rotate: 2deg; }
 
   .experience, .extras { padding-top: 72px; }
   .cta { margin-top: 72px; }
@@ -453,5 +454,5 @@
 
   .extras { grid-template-columns: 1fr; }
   .card { padding: 24px 22px; }
-  .languages { transform: rotate(-1deg); }
+  .languages { rotate: -1deg; }
 }

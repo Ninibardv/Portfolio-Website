@@ -6,7 +6,10 @@ import PageShell from '../../components/layout/PageShell';
 import FileHeader from '../../components/cv/FileHeader';
 import ExperienceTimeline from '../../components/cv/ExperienceTimeline';
 import Bookshelf from '../../components/cv/Bookshelf/Shelf';
+import Reveal from '../../components/motion/Reveal';
+import { revealStagger, revealUp } from '../../motion/reveal';
 import s from '../../components/cv/cv.module.css';
+import { motion } from 'motion/react';
 
 export default function CV() {
   return (
@@ -14,10 +17,19 @@ export default function CV() {
       <PageMeta title="CV" description="Experience, skills and education — product design, frontend and iOS." />
       <FileHeader />
       <ExperienceTimeline />
-      <Bookshelf />
+      <Reveal amount={0.15}>
+        <Bookshelf />
+      </Reveal>
 
-      <section className={s.extras} aria-label="Education, languages and recognition">
-        <div className={`${s.card} ${s.education}`}>
+      <motion.section
+        className={s.extras}
+        aria-label="Education, languages and recognition"
+        initial="hidden"
+        whileInView="shown"
+        variants={revealStagger(0.12)}
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        <motion.div className={`${s.card} ${s.education}`} variants={revealUp}>
           <span className={s.lbl}>03 — Education</span>
           <div className={s.pair}>
             <h3 className={s.degree}>{education.degree}</h3>
@@ -34,9 +46,9 @@ export default function CV() {
               ))}
             </span>
           </div>
-        </div>
+        </motion.div>
 
-        <div className={`${s.card} ${s.languages}`}>
+        <motion.div className={`${s.card} ${s.languages}`} variants={revealUp}>
           <span className={s.lbl}>04 — Languages</span>
           <dl className={s.langRows}>
             {languages.rows.map(([lang, level]) => (
@@ -47,25 +59,25 @@ export default function CV() {
             ))}
           </dl>
           <span className={s.learning}>{languages.learning}</span>
-        </div>
+        </motion.div>
 
-        <div className={`${s.card} ${s.recognition}`}>
+        <motion.div className={`${s.card} ${s.recognition}`} variants={revealUp}>
           <span className={s.lbl}>05 — Recognition &amp; side projects</span>
           <ul className={s.recognitionList}>
             {recognition.map((r) => (
               <li key={r}>{r}</li>
             ))}
           </ul>
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
-      <div className={s.cta}>
+      <Reveal className={s.cta} amount={0.5}>
         <h2 className={s.ctaTitle}>{cvCta}</h2>
         <div className={s.ctas} style={{ marginTop: 0 }}>
           <a href={site.cvPdf} download className={`${s.btn} ${s.btnOutline}`}>Download PDF</a>
           <Link to="/contact" className={`${s.btn} ${s.btnInk}`}>Let's talk →</Link>
         </div>
-      </div>
+      </Reveal>
     </PageShell>
   );
 }

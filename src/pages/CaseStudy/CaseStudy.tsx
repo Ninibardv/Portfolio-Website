@@ -18,6 +18,7 @@ import {
   TitleMeta,
 } from '../../components/case/sections';
 import NotFound from '../NotFound';
+import Reveal from '../../components/motion/Reveal';
 import s from '../../components/case/case.module.css';
 
 export default function CaseStudy() {
@@ -46,18 +47,39 @@ export default function CaseStudy() {
       </div>
 
       <article className={s.article} style={{ backgroundColor: paper }}>
-        <TitleMeta p={project} />
-        <HeroShot p={project} />
-        <Overview p={project} />
-        <ProblemGoals p={project} />
-        <Research p={project} />
-        <Process p={project} />
-        <Solution p={project} />
-        <DesignSystem p={project} />
-        <Results p={project} />
-        <Reflection p={project} />
+        <Reveal amount={0.15}>
+          <TitleMeta p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <HeroShot p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <Overview p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <ProblemGoals p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <Research p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <Process p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <Solution p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <DesignSystem p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <Results p={project} />
+        </Reveal>
+        <Reveal amount={0.15}>
+          <Reflection p={project} />
+        </Reveal>
       </article>
 
+      <Reveal amount={0.3}>
       <nav className={s.pager} aria-label="More projects">
         <Link to={`/work/${category.slug}`} className={s.pagerLink} style={{ backgroundColor: category.color }}>
           <span className={s.lbl}>← Back to folder</span>
@@ -74,6 +96,7 @@ export default function CaseStudy() {
           </Link>
         )}
       </nav>
+      </Reveal>
     </PageShell>
   );
 }
