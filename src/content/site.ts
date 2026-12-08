@@ -22,9 +22,9 @@ export const hero = {
 
 export const badge = {
   strap: 'NINI BARDAVELIDZE ✶ DESIGN ✶ CODE ✶ NINI BARDAVELIDZE ✶',
-  /** '/images/me-bw' once the photo is in images-src/ (see images-src/README.md). */
-  photo: '',
-  photoAlt: '[ your b&w photo ]',
+  /** Source: images-src/badge/nini.jpg (see images-src/README.md). */
+  photo: '/images/badge/nini',
+  photoAlt: 'Nini Bardavelidze, black and white portrait',
   kicker: 'your new favorite',
   title: 'DESIGNER',
   accent: '& developer',
