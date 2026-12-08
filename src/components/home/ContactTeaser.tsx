@@ -25,9 +25,12 @@ export default function ContactTeaser() {
           <br />
           <Link to="/contact" className={styles.link}>{teaser.link}</Link>
         </motion.div>
-        <div className={styles.frontShade} aria-hidden="true">
-          <div className={styles.front} />
-        </div>
+        <div className={styles.front} aria-hidden="true" />
+        <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" className={styles.folds}>
+          <path d="M0 0 L200 82.5 L400 0" fill="none" stroke="rgba(255,255,255,.65)" strokeWidth="1.5" />
+          <path d="M0 2.5 L200 85 L400 2.5" fill="none" stroke="rgba(120,40,70,.22)" strokeWidth="1.5" />
+          <path d="M0 150 L170 70 M400 150 L230 70" fill="none" stroke="rgba(120,40,70,.12)" strokeWidth="1.2" />
+        </svg>
       </motion.div>
     </section>
   );

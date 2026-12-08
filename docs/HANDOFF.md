@@ -82,6 +82,7 @@ Layout: content `max-width: 1280px`, side padding 40px; section dividers `1.5px 
 ## 4. Components
 
 ### Paper primitives (`components/paper/`)
+- **Tape** — washi tape, always semi-transparent (pink `rgba(242,167,195,.85)`, blue `rgba(195,208,220,.95)`, yellow `rgba(255,232,140,.75)`); never fully opaque, never so faint it disappears.
 - **Polaroid** — `--paper-light`, padding `9px 9px 0`, Caveat caption 19px, `rotate` prop (-7…6deg), `--shadow-paper`.
 - **PaperLabel** — mono 11px uppercase, pink tape strip on top (`rgba(242,167,195,.8)`, 44×16, rotate -3deg).
 - **Tape**, **Pushpin** (18px `--pink-deep` dot with inset shadow), **StarSticker** (4-point star SVG).
@@ -109,9 +110,16 @@ Layout: content `max-width: 1280px`, side padding 40px; section dividers `1.5px 
 - **RightNow** — asymmetric: narrow left column (mono kicker, "Right now." serif heading, one line, dashed pink "UPDATED [MONTH]" stamp) + a free **desk collage** on the right (540px tall, objects absolutely positioned, overlapping, each rotated):
   - open **notebook spread** (biggest): ruled left page "learning —" list, grid right page "building —" + small sketch, spiral binding, pushpin;
   - **polaroid** top-right: "reading: East of Eden" with `public/images/east-of-eden-quote.png`;
-  - **pink translucent vinyl** sliding out of a cream **sleeve** ("NOW PLAYING / [song] / [artist] / SIDE A · 33⅓ RPM"); the label has circular text via SVG `textPath`; the record spins (3.2s linear) while the collage is hovered/in view;
-  - **yellow sticky**: "open to: …".
-- **ContactTeaser** — "and that's *a wrap.*" + envelope with a note card → `/contact`.
+  - **pink translucent vinyl** sliding out of a cream **sleeve** ("NOW PLAYING / [song] / [artist] / SIDE A · 33⅓ RPM"); the label has circular text via SVG `textPath`; the record spins (3.2s linear) while the collage is hovered/in view. Shading must stay soft: grooves `repeating-radial-gradient(circle, #F2AFC8 0 2px, #EC9CBC 2px 4px)`, a very faint conic sheen (white at ≤ .14 alpha), a darker pink rim (`rgba(178,58,107,.12)` at the edge), warm pink drop shadow `0 22px 30px -18px rgba(120,40,70,.45)` — **no white rings or bright white wedges**;
+  - **retro wired gamepad** (generic, no brand look) lying on the lower-left of the notebook / desk, rotated −7deg: dusty-blue body `#C3D0DC` (rounded `28px 28px 40px 40px`, top highlight, soft bottom shade), ink D-pad, two cream start/select pills, one pink + one ink round button; a dark cable (5px) curving onto the notebook and ending in a small **plug** (dark housing + metal tip) so it doesn't end in mid-air; a small paper label taped on it with **semi-transparent yellow tape** `rgba(255,232,140,.75)`: Caveat "fav game lately —" + Bricolage "[game title]". Exact offsets are in `design/Main.dc.html`.
+  - The collage is 520px tall and the left text column is vertically centred against it (no empty gap under the "UPDATED" stamp).
+- **ContactTeaser** — "and that's *a wrap.*" + envelope with a note card → `/contact`. Spacing: `padding: 120px 0 104px` below the divider (desktop) so the card sticking out of the envelope never touches the divider line, and the gap to the footer is not bigger than the gap above. Rule of thumb: anything that pokes above its box (cards, tabs, polaroids) needs at least 64px of clear space between its top and the line above.
+- **Envelope (used here and on /contact)** — must look like folded paper, not flat shapes:
+  - back/inside `#E58AAE` with a top-down inner shade `linear-gradient(180deg, rgba(0,0,0,.14), transparent 45%)` + 1px inner edge `rgba(120,40,70,.15)`;
+  - front pocket `#F2A7C3` with a light top edge → slightly darker bottom `linear-gradient(180deg, rgba(255,255,255,.28), transparent 40%, rgba(120,40,70,.08))`, V-shaped via `clip-path`;
+  - fold lines on the V edge: 1.5px white highlight + 1.5px darker line just below it; faint side folds from the bottom corners to the centre;
+  - layered warm drop shadow on the whole envelope (`filter: drop-shadow(0 26px 26px rgba(40,25,15,.22)) drop-shadow(0 4px 5px rgba(40,25,15,.14))`), rotated ~2deg on Home;
+  - the card inside has a top highlight and `0 8px 16px -6px rgba(40,25,15,.25)`.
 
 ### Work grid (`/work/:category`)
 - Filter pills (All · Mobile apps · Web · Design systems).

@@ -49,7 +49,7 @@
   position: absolute;
   width: 44px;
   height: 16px;
-  background: rgba(242,167,195,.8);
+  background: rgba(242,167,195,.85);
   pointer-events: none;
 }
 

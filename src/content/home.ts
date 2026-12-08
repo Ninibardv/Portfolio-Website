@@ -144,5 +144,5 @@ export const rightNow = {
     alt: 'A line from East of Eden stitched over a blue watercolour sky',
   },
   playing: { song: '[song]', artist: '[artist]', side: 'SIDE A · 33⅓ RPM' },
-  openTo: 'open to: [coffee chats, freelance, new team]',
+  game: { note: 'fav game lately —', title: '[game title]' },
 };

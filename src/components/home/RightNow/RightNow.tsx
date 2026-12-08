@@ -5,9 +5,9 @@ import { BELOW_MD, useMediaQuery } from '../../../hooks/useMediaQuery';
 import { Picture, Pushpin } from '../../paper';
 import s from './RightNow.module.css';
 
-/** The collage is drawn on a fixed 894 × 540 desk (its size at 1440px) and scaled to fit. */
+/** The collage is drawn on a fixed 894 × 520 desk (its size at 1440px) and scaled to fit. */
 const DESK_W = 894;
-const DESK_H = 540;
+const DESK_H = 520;
 
 function useDeskScale(enabled: boolean) {
   const ref = useRef<HTMLDivElement>(null);
@@ -107,7 +107,55 @@ function Record() {
   );
 }
 
-/** Home: what's on my desk right now — notebook, book, record, sticky note. */
+/** Retro wired gamepad (generic) with its cable running onto the notebook. */
+function Gamepad() {
+  const { note, title } = rightNow.game;
+  return (
+    <div className={`${s.obj} ${s.gamepad}`}>
+      <div className={s.padInner}>
+        <svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true" className={s.cable}>
+          <path
+            d="M40 112 C 34 70, 70 40, 110 52 C 150 64, 150 22, 186 26"
+            fill="none"
+            stroke="var(--ink-2)"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <g transform="translate(186 26) rotate(-12)">
+            <rect x="0" y="-8" width="14" height="16" rx="3" fill="var(--ink-2)" />
+            <rect x="12" y="-6" width="18" height="12" rx="2" fill="#B7B3AC" stroke="#5E5A54" strokeWidth="1" />
+            <rect x="16" y="-3" width="10" height="2" fill="#5E5A54" />
+            <rect x="16" y="1" width="10" height="2" fill="#5E5A54" />
+          </g>
+        </svg>
+        <div className={s.padBody} aria-hidden="true">
+          <div className={s.dpad}>
+            <span className={s.dpadV} />
+            <span className={s.dpadH} />
+            <span className={s.dpadDot} />
+          </div>
+          <div className={s.middle}>
+            <div className={s.pills}>
+              <span />
+              <span />
+            </div>
+          </div>
+          <div className={s.buttons}>
+            <span className={s.btnPink} />
+            <span className={s.btnInk} />
+          </div>
+        </div>
+        <div className={s.padLabel}>
+          <span aria-hidden="true" className={s.padTape} />
+          <span className={s.padNote}>{note}</span>
+          <span className={s.padTitle}>{title}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Home: what's on my desk right now — notebook, book, record, gamepad. */
 export default function RightNow() {
   const compact = useMediaQuery(BELOW_MD);
   const { ref, scale } = useDeskScale(!compact);
@@ -137,13 +185,10 @@ export default function RightNow() {
           style={compact ? undefined : { transform: `scale(${scale})` }}
         >
           <Notebook />
+          <Gamepad />
           <div className={s.row}>
             <Reading />
             <Record />
-          </div>
-          <div className={`${s.obj} ${s.sticky}`}>
-            <span aria-hidden="true" className={s.stickyTape} />
-            {rightNow.openTo}
           </div>
         </div>
       </div>
