@@ -5,7 +5,7 @@ export const site = {
   tagline: ['My work', 'into folders'],
   location: 'Tbilisi, GE',
   status: 'Open to work',
-  marquee: 'NINI BARDAVELIDZE ✶ PRODUCT DESIGNER ✶ FRONTEND ✶ iOS DEVELOPER ✶',
+  marquee: 'NINI BARDAVELIDZE ✶ PRODUCT DESIGNER ✶ FRONTEND / iOS DEVELOPER ✶',
   cvPdf: '/cv.pdf',
 };
 

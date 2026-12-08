@@ -8,7 +8,8 @@ export default function Marquee({ text = site.marquee }: { text?: string }) {
     <div className={styles.band}>
       <p className="visually-hidden">{text}</p>
       <div className={styles.track} aria-hidden="true">
-        {Array.from({ length: 4 }, (_, i) => (
+        {/* Even count; half of them (one loop) must outrun the widest screen. */}
+        {Array.from({ length: 8 }, (_, i) => (
           <span key={i}>
             <Starred text={text} />
           </span>
