@@ -15,7 +15,7 @@ export default function ExperienceTimeline() {
         variants={revealStagger(0.1)}
         initial="hidden"
         whileInView="shown"
-        viewport={{ once: true, amount: 0.6 }}
+        viewport={{ once: true, amount: 0.4 }}
       >
         <div className={s.stack14}>
           <motion.span className={s.lbl} variants={revealUp}>01 — Experience</motion.span>

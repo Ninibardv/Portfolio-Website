@@ -2,6 +2,8 @@
  * Self-hosted fonts (OFL-1.1, from Fontsource), latin + latin-ext.
  * font-display: block + <link rel=preload> in index.html: the page paints
  * once, in the right fonts — no fallback flash on a hard refresh.
+ * Trade-off, chosen on purpose: on a very slow connection text stays
+ * invisible until the font arrives (browsers cap that at ~3s, then fall back).
  */
 
 @font-face {

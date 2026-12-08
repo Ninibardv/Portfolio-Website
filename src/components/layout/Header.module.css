@@ -99,3 +99,13 @@
   .nav { gap: 10px; flex-wrap: nowrap; }
   .pill { padding: 0 16px; white-space: nowrap; }
 }
+
+/* < 360: name + pill + menu button only just fit; tighten the pill. */
+@media (max-width: 359px) {
+  .nav, .compact { gap: 8px; }
+  .pill { padding: 0 12px; letter-spacing: .04em; }
+}
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.link { position: relative; }
+.link::before { content: ''; position: absolute; inset: -6px -4px; }

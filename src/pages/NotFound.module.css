@@ -50,3 +50,7 @@
 }
 
 .nav a { text-decoration: none; }
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.nav a { position: relative; }
+.nav a::before { content: ''; position: absolute; inset: -6px -4px; }

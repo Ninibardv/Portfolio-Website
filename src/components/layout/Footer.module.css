@@ -30,3 +30,7 @@
   .footer { flex-direction: column; gap: 8px; }
   .nav { flex-direction: column; gap: 0; }
 }
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.nav a { position: relative; }
+.nav a::before { content: ''; position: absolute; inset: -6px -4px; }

@@ -33,7 +33,14 @@ function jumpTo(y: number) {
 }
 
 const STORE = 'scroll-positions';
-const positions: Record<string, number> = JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
+const positions: Record<string, number> = (() => {
+  // Storage can be blocked or hold junk; a lost scroll position is fine, a blank app isn't.
+  try {
+    return JSON.parse(sessionStorage.getItem(STORE) ?? '{}') ?? {};
+  } catch {
+    return {};
+  }
+})();
 
 /**
  * New page → top. Back/forward → where you were on that page.
@@ -53,7 +60,13 @@ function useScrollMemory() {
     const save = () => {
       positions[current.current] = window.scrollY;
     };
-    const persist = () => sessionStorage.setItem(STORE, JSON.stringify(positions));
+    const persist = () => {
+      try {
+        sessionStorage.setItem(STORE, JSON.stringify(positions));
+      } catch {
+        // Storage full or blocked: positions just won't survive a reload.
+      }
+    };
     window.addEventListener('scroll', save, { passive: true });
     window.addEventListener('pagehide', persist);
     return () => {
@@ -71,10 +84,11 @@ function useScrollMemory() {
     } else if (id) {
       // e.g. "/#work" from the menu: glide to it from the top.
       jumpTo(0);
-      requestAnimationFrame(() => {
+      const frame = requestAnimationFrame(() => {
         const target = document.getElementById(id);
         if (target) scrollToElement(target);
       });
+      return () => cancelAnimationFrame(frame);
     } else {
       jumpTo(0);
     }

@@ -337,3 +337,9 @@
   .storyTitle { font-size: 34px; }
   .file { transform: rotate(1.5deg); }
 }
+
+/* < 360: no room beside the tab for a polaroid — keep just the label. */
+@media (max-width: 359px) {
+  .peeks > :first-child { display: none; }
+  .peeks { top: -96px; }
+}

@@ -95,3 +95,7 @@
   background: var(--ink-2);
   color: var(--paper);
 }
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.crumb { position: relative; }
+.crumb::before { content: ''; position: absolute; inset: -6px -4px; }

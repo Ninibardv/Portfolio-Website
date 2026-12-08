@@ -588,3 +588,7 @@
   .envelopeFront { padding: 0 18px 22px; }
   .seal { flex: 1; justify-content: center; }
 }
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.footer a { position: relative; }
+.footer a::before { content: ''; position: absolute; inset: -6px -4px; }

@@ -145,7 +145,7 @@ export default function FolderStack() {
         variants={revealStagger()}
         initial="hidden"
         whileInView="shown"
-        viewport={{ once: true, amount: 0.8 }}
+        viewport={{ once: true, amount: 0.4 }}
       >
         <h2 className={styles.heading} aria-label={`${stackIntro.title} ${stackIntro.titleAccent}.`}>
           <RevealWords text={stackIntro.title} /> <RevealWords text={stackIntro.titleAccent} em after="." />

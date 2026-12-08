@@ -297,7 +297,9 @@
   .panel { flex-direction: column; align-items: stretch; gap: 32px; }
   .left { display: contents; }
   .intro { order: 0; }
-  .shelfCol { order: 1; flex: none; padding-left: 0; }
+  /* width: 100% — otherwise the nowrap book titles' min-content widens the
+     column past the panel on narrow phones. */
+  .shelfCol { order: 1; flex: none; padding-left: 0; width: 100%; }
   .detail { order: 2; }
 
   .lean { display: none; }

@@ -38,7 +38,7 @@ export default function ContactTeaser() {
         variants={revealStagger(0.08)}
         initial="hidden"
         whileInView="shown"
-        viewport={{ once: true, amount: 0.6 }}
+        viewport={{ once: true, amount: 0.4 }}
         aria-label={`${teaser.title} ${teaser.titleAccent}`}
       >
         <RevealWords text={teaser.title} />

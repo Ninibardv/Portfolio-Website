@@ -71,7 +71,7 @@ export default function CV() {
         </motion.div>
       </motion.section>
 
-      <Reveal className={s.cta} amount={0.5}>
+      <Reveal className={s.cta} amount={0.3}>
         <h2 className={s.ctaTitle}>{cvCta}</h2>
         <div className={s.ctas} style={{ marginTop: 0 }}>
           <a href={site.cvPdf} download className={`${s.btn} ${s.btnOutline}`}>Download PDF</a>
