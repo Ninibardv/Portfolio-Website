@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { howIWork } from '../../../content/home';
 import { BELOW_SM, useMediaQuery } from '../../../hooks/useMediaQuery';
 import { easeOut } from '../../../motion/springs';
-import { Placeholder, Pushpin } from '../../paper';
+import { Placeholder, Pushpin, Starred } from '../../paper';
 import s from './HowIWork.module.css';
 
 const { card } = howIWork;
@@ -174,7 +174,9 @@ export default function HowIWork() {
             {howIWork.title} <em>{howIWork.titleAccent}</em>
           </h2>
         </div>
-        <p className={s.note}>{howIWork.note}</p>
+        <p className={s.note}>
+          <Starred text={howIWork.note} />
+        </p>
       </div>
 
       <div ref={track} className={s.track} onScroll={phone ? onScroll : undefined}>

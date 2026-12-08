@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import styles from './paper.module.css';
 
@@ -146,6 +147,8 @@ export function Pushpin({ className, style }: { className?: string; style?: CSSP
   return <span aria-hidden="true" className={cx(styles.pushpin, className)} style={style} />;
 }
 
+const STAR = 'M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z';
+
 /** Four-point star sticker. */
 export function StarSticker({
   size = 54,
@@ -167,9 +170,27 @@ export function StarSticker({
       className={className}
       style={{ fill: color, ...style }}
     >
-      <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" />
+      <path d={STAR} />
     </svg>
   );
+}
+
+/**
+ * Text with every ✶ drawn as the site's four-point star (an inline SVG sized
+ * to the font), so it matches the stickers instead of the font's glyph.
+ */
+export function Starred({ text }: { text: string }) {
+  const parts = text.split('✶');
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      {i < parts.length - 1 && (
+        <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.inlineStar}>
+          <path d={STAR} />
+        </svg>
+      )}
+    </Fragment>
+  ));
 }
 
 export function Barcode({ height = 34, className }: { height?: number; className?: string }) {
