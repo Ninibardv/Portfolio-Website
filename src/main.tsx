@@ -1,4 +1,5 @@
 // Global styles first, so CSS Modules imported by routes come later and win.
+import './styles/fonts.css';
 import './styles/globals.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
