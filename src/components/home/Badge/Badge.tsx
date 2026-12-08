@@ -1,7 +1,17 @@
-import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from 'motion/react';
 import type { PanInfo } from 'motion/react';
 import { badge, site } from '../../../content/site';
+import { BELOW_MD } from '../../../hooks/useMediaQuery';
 import { Pushpin, StarSticker } from '../../paper';
 import Lanyard from './Lanyard';
 import Hook from './Hook';
@@ -41,8 +51,26 @@ export default function Badge() {
     useTransform(velocity, (v) => (reduce ? 0 : clamp(v * 0.012, -KICK_DROP / 2, KICK_DROP))),
     swing,
   );
-  const totalRotate = useTransform(() => rotate.get() + kickRotate.get());
-  const totalY = useTransform(() => y.get() + kickY.get());
+
+  // Entrance: the badge drops in on its strap, bounces and swings to rest.
+  // Desktop falls from above the fold; stacked layouts drop a shorter way and
+  // fade in so it doesn't sweep across the copy.
+  const [dropFrom] = useState(() => (reduce ? 0 : window.matchMedia(BELOW_MD).matches ? -240 : -760));
+  const drop = useMotionValue(dropFrom);
+  const dropTilt = useMotionValue(dropFrom ? -10 : 0);
+  const dropFade = useTransform(drop, [dropFrom || -1, (dropFrom || -1) * 0.5], [dropFrom < -400 ? 1 : 0, 1]);
+  useEffect(() => {
+    if (!dropFrom) return;
+    const fall = animate(drop, 0, { type: 'spring', stiffness: 70, damping: 9, delay: 0.35 });
+    const swingIn = animate(dropTilt, 0, { type: 'spring', stiffness: 45, damping: 4, delay: 0.45 });
+    return () => {
+      fall.stop();
+      swingIn.stop();
+    };
+  }, [dropFrom, drop, dropTilt]);
+
+  const totalRotate = useTransform(() => rotate.get() + kickRotate.get() + dropTilt.get());
+  const totalY = useTransform(() => y.get() + kickY.get() + drop.get());
 
   const onPan = (_: PointerEvent, info: PanInfo) => {
     // Pivot sits at the top of the strap, so the lever is the assembly height.
@@ -67,7 +95,7 @@ export default function Badge() {
       <StarSticker size={54} className={styles.starSmall} />
 
       <div className={`${styles.sway} ${held ? styles.paused : ''}`}>
-        <motion.div ref={assembly} className={styles.assembly} style={{ rotate: totalRotate, y: totalY }}>
+        <motion.div ref={assembly} className={styles.assembly} style={{ rotate: totalRotate, y: totalY, opacity: dropFade }}>
           {/* Only shown when the hero stacks and the strap can't reach the marquee. */}
           <Pushpin className={styles.pin} />
           <Lanyard text={badge.strap} />

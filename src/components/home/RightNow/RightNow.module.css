@@ -49,7 +49,7 @@
   font-weight: 700;
   font-size: 12px;
   letter-spacing: .08em;
-  transform: rotate(-4deg);
+  rotate: -4deg;
 }
 
 /* ---------- Desk (≥ 900px): fixed 894 × 520 stage, scaled by JS ---------- */
@@ -70,6 +70,8 @@
 
 .row { display: contents; }
 
+/* Objects tilt with the standalone `rotate` property so the drop-in transform
+   composes with it instead of replacing it. */
 .obj { position: absolute; }
 
 /* Notebook spread */
@@ -79,7 +81,7 @@
   width: 64%;
   height: 360px;
   display: flex;
-  transform: rotate(-2deg);
+  rotate: -2deg;
   box-shadow: 0 26px 40px -24px rgba(40,25,15,.55);
   z-index: 1;
 }
@@ -150,7 +152,7 @@
   box-sizing: border-box;
   padding: 10px 10px 0;
   background: var(--paper-light);
-  transform: rotate(5deg);
+  rotate: 5deg;
   box-shadow: 0 20px 30px -20px rgba(40,25,15,.55);
   z-index: 2;
 }
@@ -299,7 +301,7 @@
   top: 268px;
   width: 270px;
   height: 150px;
-  transform: rotate(-7deg);
+  rotate: -7deg;
   z-index: 4;
 }
 
@@ -452,7 +454,7 @@
     width: auto;
     height: auto;
     min-height: 300px;
-    transform: rotate(-1.5deg);
+    rotate: -1.5deg;
   }
 
   .ruled, .grid { padding-bottom: 24px; }
@@ -466,7 +468,7 @@
   .polaroid {
     flex: 0 0 auto;
     width: min(250px, 44%);
-    transform: rotate(2deg);
+    rotate: 2deg;
   }
 
   /* Overlaps the polaroid a little, like it was dropped on top. */
@@ -486,7 +488,7 @@
     max-width: 380px;
     height: 200px;
     margin-top: -36px;
-    transform: rotate(-4deg);
+    rotate: -4deg;
   }
   .padInner { left: 160px; top: -90px; right: auto; bottom: auto; width: 270px; height: 150px; }
 }

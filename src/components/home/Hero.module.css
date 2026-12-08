@@ -44,6 +44,8 @@
   color: var(--pink-deep);
 }
 
+.line { display: block; }
+
 .body {
   margin: 0;
   max-width: 520px;

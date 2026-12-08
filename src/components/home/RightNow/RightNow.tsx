@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useInView } from 'motion/react';
+import { motion, useInView } from 'motion/react';
+import { placeOnDesk, revealStagger, revealUp, stampIn } from '../../../motion/reveal';
+import { RevealWords } from '../../motion/RevealWords';
 import { rightNow } from '../../../content/home';
 import { BELOW_MD, useMediaQuery } from '../../../hooks/useMediaQuery';
 import { Picture, Pushpin } from '../../paper';
@@ -28,7 +30,7 @@ function useDeskScale(enabled: boolean) {
 
 function Notebook() {
   return (
-    <div className={`${s.obj} ${s.notebook}`}>
+    <motion.div className={`${s.obj} ${s.notebook}`} variants={placeOnDesk} custom={0}>
       <Pushpin className={s.notebookPin} />
       <div className={s.ruled}>
         <span className={s.accent}>learning —</span>
@@ -60,18 +62,18 @@ function Notebook() {
           <path d="M22 70 C 50 68, 80 71, 110 69 C 111 78, 110 84, 111 90 C 80 92, 50 89, 21 91 Z" />
         </svg>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 function Reading() {
   const { reading } = rightNow;
   return (
-    <figure className={`${s.obj} ${s.polaroid}`}>
+    <motion.figure className={`${s.obj} ${s.polaroid}`} variants={placeOnDesk} custom={1}>
       <span aria-hidden="true" className={s.polaroidTape} />
       <Picture src={reading.image} alt={reading.alt} width={230} height={134} className={s.polaroidImg} />
       <figcaption className={s.polaroidCaption}>reading: {reading.title}</figcaption>
-    </figure>
+    </motion.figure>
   );
 }
 
@@ -79,7 +81,7 @@ function Record() {
   const { song, artist, side } = rightNow.playing;
   const label = `NOW PLAYING · ${song.toUpperCase()} · ${artist.toUpperCase()} ·`;
   return (
-    <div className={`${s.obj} ${s.record}`}>
+    <motion.div className={`${s.obj} ${s.record}`} variants={placeOnDesk} custom={2}>
       <div className={s.sleeve}>
         <span aria-hidden="true" className={s.sleeveTape} />
         <span className={s.nowPlaying}>NOW PLAYING</span>
@@ -103,7 +105,7 @@ function Record() {
           <div className={s.hole} />
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -111,7 +113,7 @@ function Record() {
 function Gamepad() {
   const { note, title } = rightNow.game;
   return (
-    <div className={`${s.obj} ${s.gamepad}`}>
+    <motion.div className={`${s.obj} ${s.gamepad}`} variants={placeOnDesk} custom={3}>
       <div className={s.padInner}>
         <svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true" className={s.cable}>
           <path
@@ -151,7 +153,7 @@ function Gamepad() {
           <span className={s.padTitle}>{title}</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -164,25 +166,43 @@ export default function RightNow() {
 
   return (
     <section className={s.section} aria-labelledby="right-now">
-      <div className={s.intro}>
-        <span className={s.kicker}>{rightNow.kicker}</span>
-        <h2 id="right-now" className={s.title}>
-          {rightNow.title}&nbsp;<em>{rightNow.titleAccent}</em>
-        </h2>
-        <p className={s.text}>{rightNow.text}</p>
-        <div className={s.stamp}>{rightNow.updated}</div>
-      </div>
+      <motion.div
+        className={s.intro}
+        variants={revealStagger(0.12)}
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.5 }}
+      >
+        <motion.span className={s.kicker} variants={revealUp}>{rightNow.kicker}</motion.span>
+        <motion.h2
+          id="right-now"
+          className={s.title}
+          variants={revealStagger(0.09)}
+          aria-label={`${rightNow.title} ${rightNow.titleAccent}`}
+        >
+          <RevealWords text={rightNow.title} />
+          {'\u00a0'}
+          <RevealWords text={rightNow.titleAccent} em />
+        </motion.h2>
+        <motion.p className={s.text} variants={revealUp}>{rightNow.text}</motion.p>
+        <motion.div className={s.stamp} variants={stampIn}>{rightNow.updated}</motion.div>
+      </motion.div>
 
       <div
         ref={ref}
         className={s.deskWrap}
         style={compact ? undefined : { height: DESK_H * scale }}
       >
-        <div
+        {/* Objects are set down on the desk one by one as it scrolls in. */}
+        <motion.div
           ref={collage}
           className={s.desk}
           data-in-view={inView || undefined}
-          style={compact ? undefined : { transform: `scale(${scale})` }}
+          style={compact ? undefined : { scale }}
+          variants={revealStagger(0.16, 0.15)}
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.3 }}
         >
           <Notebook />
           <Gamepad />
@@ -190,7 +210,7 @@ export default function RightNow() {
             <Reading />
             <Record />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

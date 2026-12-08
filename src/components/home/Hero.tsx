@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import type { MotionValue } from 'motion/react';
 import { hero, site } from '../../content/site';
+import { revealStagger, revealUp } from '../../motion/reveal';
+import { RevealWords } from '../motion/RevealWords';
 import Badge from './Badge/Badge';
 import styles from './Hero.module.css';
 
@@ -28,21 +30,35 @@ export default function Hero() {
 
   return (
     <section ref={section} className={styles.hero}>
-      <div className={styles.copy}>
-        <motion.p className={styles.intro} style={intro}>{hero.intro}</motion.p>
-        <motion.h1 className={styles.title} style={title}>
-          {hero.titleBefore}
+      {/* Entrance: lines arrive in order, the headline word by word. The outer
+          elements carry the scroll-out peel, the inner ones the entrance. */}
+      <motion.div className={styles.copy} variants={revealStagger(0.14, 0.1)} initial="hidden" animate="shown">
+        <motion.p className={styles.intro} style={intro}>
+          <motion.span className={styles.line} variants={revealUp}>{hero.intro}</motion.span>
+        </motion.p>
+        <motion.h1
+          className={styles.title}
+          style={title}
+          variants={revealStagger(0.07)}
+          aria-label={`${hero.titleBefore} ${hero.titleAccent} ${hero.titleAfter}`}
+        >
+          <RevealWords text={hero.titleBefore} />
           <br />
-          <span className={styles.accent}>{hero.titleAccent}</span> {hero.titleAfter}
+          <RevealWords text={hero.titleAccent} wrap={(w) => <span className={styles.accent}>{w}</span>} />{' '}
+          <RevealWords text={hero.titleAfter} />
         </motion.h1>
-        <motion.p className={styles.body} style={body}>{hero.body}</motion.p>
-        <motion.div className={styles.ctas} style={ctas}>
-          <a href="#work" className={`${styles.btn} ${styles.btnSolid}`}>{hero.primaryCta}</a>
-          <a href={site.cvPdf} download className={`${styles.btn} ${styles.btnOutline}`}>
-            {hero.secondaryCta}
-          </a>
+        <motion.p className={styles.body} style={body}>
+          <motion.span className={styles.line} variants={revealUp}>{hero.body}</motion.span>
+        </motion.p>
+        <motion.div style={ctas}>
+          <motion.div className={styles.ctas} variants={revealUp}>
+            <a href="#work" className={`${styles.btn} ${styles.btnSolid}`}>{hero.primaryCta}</a>
+            <a href={site.cvPdf} download className={`${styles.btn} ${styles.btnOutline}`}>
+              {hero.secondaryCta}
+            </a>
+          </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
       <Badge />
     </section>
   );
