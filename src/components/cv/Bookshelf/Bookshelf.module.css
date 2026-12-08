@@ -66,7 +66,7 @@
   color: var(--pink-deep);
 }
 
-.heading span {
+.heading .display {
   font-family: var(--f-display);
   font-size: .9em;
 }
@@ -85,7 +85,7 @@
   background: var(--paper-light);
   background-image: repeating-linear-gradient(var(--paper-light) 0 31px, #ECE5D9 31px 32px);
   color: var(--ink);
-  transform: rotate(-1.5deg);
+  rotate: -1.5deg;
   box-shadow: 0 18px 30px -18px rgba(40,25,15,.45);
 }
 
@@ -97,7 +97,7 @@
   width: 76px;
   height: 24px;
   background: rgba(242,167,195,.85);
-  transform: rotate(-4deg);
+  rotate: -4deg;
 }
 
 .detailBody {
@@ -169,6 +169,7 @@
   padding-left: clamp(0px, 11vw, 150px);
 }
 
+/* Tilts use standalone `rotate` so the entrance transforms compose with them. */
 .lean {
   position: absolute;
   bottom: 16px;
@@ -180,7 +181,7 @@
   left: 18px;
   width: 48px;
   height: 420px;
-  transform: rotate(-12deg);
+  rotate: -12deg;
   box-shadow: inset -8px 0 0 rgba(0,0,0,.15), inset 6px 0 0 rgba(255,255,255,.25), 10px 6px 18px -8px rgba(40,25,15,.4);
   background: linear-gradient(var(--pink) 0 60px, var(--paper-light) 60px 66px, var(--pink) 66px 76px, var(--paper-light) 76px 82px, var(--pink) 82px 330px, var(--paper-light) 330px 336px, var(--pink) 336px 346px, var(--paper-light) 346px 352px, var(--pink) 352px);
 }
@@ -189,7 +190,7 @@
   left: 70px;
   width: 58px;
   height: 470px;
-  transform: rotate(-8deg);
+  rotate: -8deg;
   box-shadow: inset -8px 0 0 rgba(0,0,0,.12), inset 6px 0 0 rgba(255,255,255,.4), 10px 6px 18px -8px rgba(40,25,15,.4);
   background: linear-gradient(var(--beige) 0 270px, var(--ink-2) 270px 280px, var(--beige) 280px 290px, var(--ink-2) 290px 300px, var(--beige) 300px);
 }

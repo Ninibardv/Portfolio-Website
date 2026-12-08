@@ -11,12 +11,18 @@ export default function BookSpine({
   selected,
   onPick,
   pull = 36,
+  shown = true,
+  delay = 0,
 }: {
   skill: Skill & { look: SpineLook };
   selected: boolean;
   onPick: () => void;
   /** How far the picked book slides off the shelf. */
   pull?: number;
+  /** False until the shelf scrolls into view; the book then drops onto the pile. */
+  shown?: boolean;
+  /** Entrance delay, so the pile builds from the bottom up. */
+  delay?: number;
 }) {
   const { look } = skill;
   const isPaper = look.bg === 'var(--paper-light)';
@@ -30,10 +36,14 @@ export default function BookSpine({
       aria-controls="skill-detail"
       onClick={onPick}
       initial={false}
-      animate={{ x: selected ? -pull : 0 }}
+      animate={{ x: selected ? -pull : 0, y: shown ? 0 : -56, opacity: shown ? 1 : 0 }}
       whileHover={selected ? undefined : { x: -pull * 0.4 }}
       whileFocus={selected ? undefined : { x: -pull * 0.4 }}
-      transition={{ duration: 0.45, ease }}
+      transition={{
+        x: { duration: 0.45, ease },
+        y: { type: 'spring', stiffness: 260, damping: 18, delay },
+        opacity: { duration: 0.2, delay },
+      }}
     >
       <span className={s.band} style={{ background: isPaper ? 'var(--pink)' : 'var(--paper-light)' }}>
         <span className={s.num}>{skill.n}</span>

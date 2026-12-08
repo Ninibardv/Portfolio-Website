@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react';
 import type { Skill } from '../../../content/cv';
 import { easeOut } from '../../../motion/springs';
+import { placeOnDesk } from '../../../motion/reveal';
 import s from './Bookshelf.module.css';
 
 /** Ruled notebook card showing the book that's been pulled off the shelf. */
 export default function BookDetail({ skill }: { skill: Skill }) {
   return (
-    <div id="skill-detail" className={s.detail} aria-live="polite">
+    // Set down on the panel as the shelf scrolls in (variants from Shelf).
+    <motion.div id="skill-detail" className={s.detail} aria-live="polite" variants={placeOnDesk} custom={1}>
       <div aria-hidden="true" className={s.detailTape} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -31,6 +33,6 @@ export default function BookDetail({ skill }: { skill: Skill }) {
           <span className={s.years}>{skill.years}</span>
         </motion.div>
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

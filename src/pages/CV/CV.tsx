@@ -17,9 +17,7 @@ export default function CV() {
       <PageMeta title="CV" description="Experience, skills and education — product design, frontend and iOS." />
       <FileHeader />
       <ExperienceTimeline />
-      <Reveal amount={0.15}>
-        <Bookshelf />
-      </Reveal>
+      <Bookshelf />
 
       <motion.section
         className={s.extras}
