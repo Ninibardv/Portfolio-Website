@@ -15,3 +15,18 @@
   display: flex;
   gap: 24px;
 }
+
+/* Touch: 44px tap targets (desktop keeps the mockup's single text line). */
+@media (pointer: coarse), (max-width: 599px) {
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Phones: links stacked, each a full 44px row. */
+@media (max-width: 599px) {
+  .footer { flex-direction: column; gap: 8px; }
+  .nav { flex-direction: column; gap: 0; }
+}

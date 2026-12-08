@@ -10,10 +10,13 @@ export default function BookSpine({
   skill,
   selected,
   onPick,
+  pull = 36,
 }: {
   skill: Skill & { look: SpineLook };
   selected: boolean;
   onPick: () => void;
+  /** How far the picked book slides off the shelf. */
+  pull?: number;
 }) {
   const { look } = skill;
   const isPaper = look.bg === 'var(--paper-light)';
@@ -27,9 +30,9 @@ export default function BookSpine({
       aria-controls="skill-detail"
       onClick={onPick}
       initial={false}
-      animate={{ x: selected ? -36 : 0 }}
-      whileHover={selected ? undefined : { x: -14 }}
-      whileFocus={selected ? undefined : { x: -14 }}
+      animate={{ x: selected ? -pull : 0 }}
+      whileHover={selected ? undefined : { x: -pull * 0.4 }}
+      whileFocus={selected ? undefined : { x: -pull * 0.4 }}
       transition={{ duration: 0.45, ease }}
     >
       <span className={s.band} style={{ background: isPaper ? 'var(--pink)' : 'var(--paper-light)' }}>

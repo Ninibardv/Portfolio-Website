@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import type { Project } from '../../../content/projects';
 import { Picture, Placeholder } from '../../paper';
+import { BELOW_SM, useMediaQuery } from '../../../hooks/useMediaQuery';
 import s from '../case.module.css';
 
 const n2 = (i: number) => String(i + 1).padStart(2, '0');
@@ -132,6 +133,8 @@ export function Research({ p }: { p: Project }) {
 const stepTilt = [-3, 2, -1.5, 2.5];
 
 export function Process({ p }: { p: Project }) {
+  // Phones: max ±2deg so the captions stay readable (HANDOFF §9).
+  const tilt = useMediaQuery(BELOW_SM) ? 0.6 : 1;
   return (
     <section className={s.stack28} style={{ gap: 32 }}>
       <span className={s.lbl}>04 — Process</span>
@@ -141,7 +144,8 @@ export function Process({ p }: { p: Project }) {
           <motion.figure
             key={step.title}
             className={s.step}
-            initial={{ rotate: stepTilt[i % 4], scale: 1 }}
+            initial={false}
+            animate={{ rotate: stepTilt[i % 4] * tilt, scale: 1 }}
             whileHover={{ rotate: 0, scale: 1.04 }}
             transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
           >

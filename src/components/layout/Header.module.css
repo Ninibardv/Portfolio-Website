@@ -77,14 +77,25 @@
   border: 2px solid var(--ink);
 }
 
-@media (max-width: 760px) {
+.compact { display: none; }
+
+/* < 900px: compact bar — name left, "Let's talk" + menu right (HANDOFF §9). */
+@media (max-width: 899px) {
+  .wide { display: none; }
+
   .home {
-    grid-template-columns: 1fr;
+    display: flex;
+    justify-content: space-between;
+    padding-top: calc(18px + env(safe-area-inset-top));
   }
 
-  .home > * {
-    justify-self: start;
-    text-align: left;
-    justify-content: flex-start;
+  .compact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
+
+  .inner { flex-wrap: nowrap; }
+  .nav { gap: 10px; flex-wrap: nowrap; }
+  .pill { padding: 0 16px; white-space: nowrap; }
 }

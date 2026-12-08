@@ -528,7 +528,57 @@
   letter-spacing: .06em;
 }
 
-@media (max-width: 760px) {
+/* ---------- Responsive (HANDOFF §9) ---------- */
+.flyer { container: flyer / inline-size; }
+
+/* Flyer narrower than 6 × 48px: two fringes of three, like a double-cut flyer. */
+@container flyer (max-width: 300px) {
+  .tabs { flex-wrap: wrap; row-gap: 8px; }
+  .tearTab, .stub { flex: 0 0 calc((100% - 10px) / 3); }
+  .tearTab { height: 160px; }
+}
+
+/* ≥ 900: flyer and letter side by side; below, stacked (hero → flyer → letter). */
+@media (min-width: 900px) {
+  .column { flex: 1 1 0; }
+}
+
+@media (max-width: 899px) {
+  .column { flex-basis: 100%; }
+  .columns { gap: 56px; }
+}
+
+@media (max-width: 599px) {
   .paper { margin: 0 8px; padding: 32px 22px 120px; }
   .reLabel { right: 12px; }
+
+  .tabKind { font-size: 11px; }
+
+  /* Toast pinned to the bottom of the viewport (rendered into <body>). */
+  .toastSlot {
+    position: fixed;
+    z-index: 40;
+    left: 20px;
+    right: 20px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: auto;
+    margin: 0;
+  }
+
+  /* Topic tags: one sideways-scrolling row. */
+  .topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -22px;
+    padding: 4px 22px 30px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .topics::-webkit-scrollbar { display: none; }
+  .topic { flex: none; white-space: nowrap; }
+
+  /* Narrower envelope, full-width seal button. */
+  .envelopeWrap { margin: 0 -4px; }
+  .envelopeFront { padding: 0 18px 22px; }
+  .seal { flex: 1; justify-content: center; }
 }

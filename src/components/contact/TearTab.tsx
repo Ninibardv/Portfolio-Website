@@ -37,7 +37,6 @@ export default function TearTab({
     <motion.button
       type="button"
       className={s.tearTab}
-      aria-label={`${tab.kind} ${tab.value} — ${tab.action === 'copy' ? 'copy' : 'open'}`}
       onClick={() => {
         // A pull that didn't reach the threshold shouldn't count as a click.
         if (dragged.current) return;
@@ -75,6 +74,8 @@ export default function TearTab({
     >
       <span className={s.tabValue}>{tab.value}</span>
       <span className={s.tabKind}>{tab.kind}</span>
+      {/* Name = the visible text + what the tap does. */}
+      <span className="visually-hidden"> — {tab.action === 'copy' ? 'copy' : 'open'}</span>
     </motion.button>
   );
 }

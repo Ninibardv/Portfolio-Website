@@ -15,3 +15,10 @@ export function useMediaQuery(query: string) {
 
 /** Phone layout breakpoint shared by components (matches the CSS 760px queries). */
 export const PHONE = '(max-width: 760px)';
+
+/** HANDOFF §9 breakpoints: phone < 600, tablet portrait < 900, tablet landscape < 1200. */
+export const BELOW_SM = '(max-width: 599px)';
+export const BELOW_MD = '(max-width: 899px)';
+export const BELOW_LG = '(max-width: 1199px)';
+/** Touch device, whatever its width (iPad landscape included). */
+export const TOUCH = '(hover: none) and (pointer: coarse)';

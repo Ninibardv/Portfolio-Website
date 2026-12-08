@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import type { WorkFolder } from '../../content/home';
@@ -55,22 +55,25 @@ export function FolderShell({
   );
 }
 
-/** One work folder: collapsed to tab + title strip, peeks and expands on hover. */
+/** One work folder: collapsed to tab + title strip, peeks and expands on hover or tap. */
 export default function Folder({
   folder,
   state,
-  still = false,
+  lift = 36,
+  onClick,
 }: {
   folder: WorkFolder;
   state: FolderState;
-  /** Phone layout: description shown, peeks don't lift. */
-  still?: boolean;
+  /** How far the peeking photos rise when the folder opens. */
+  lift?: number;
+  /** Touch: the first tap opens the folder instead of following the link. */
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const open = state === 'open';
-  const lift = open && !still;
+  const rise = open ? -lift : 0;
 
   return (
-    <Link to={`/work/${folder.category}`} className={styles.link}>
+    <Link to={`/work/${folder.category}`} className={styles.link} onClick={onClick}>
       <FolderShell tab={folder.tab} tabAt={folder.tabAt} style={{ backgroundColor: folder.color }}>
         <div className={styles.text}>
           <div className={styles.title}>{folder.title}</div>
@@ -92,7 +95,7 @@ export default function Folder({
             <motion.div
               key={p.caption}
               initial={false}
-              animate={{ y: lift ? -36 : 0 }}
+              animate={{ y: rise }}
               transition={folderSpring}
             >
               <Polaroid caption={p.caption} width={p.width} height={p.height} rotate={p.rotate} style={peekShadow} />
@@ -101,7 +104,7 @@ export default function Folder({
           <motion.div
             className={styles.labelPeek}
             initial={false}
-            animate={{ y: lift ? -36 : 0 }}
+            animate={{ y: rise }}
             transition={folderSpring}
           >
             <PaperLabel rotate={folder.label.rotate}>

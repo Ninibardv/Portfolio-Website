@@ -25,7 +25,9 @@ export default function ContactTeaser() {
           <br />
           <Link to="/contact" className={styles.link}>{teaser.link}</Link>
         </motion.div>
-        <div className={styles.front} aria-hidden="true" />
+        <div className={styles.frontShade} aria-hidden="true">
+          <div className={styles.front} />
+        </div>
       </motion.div>
     </section>
   );

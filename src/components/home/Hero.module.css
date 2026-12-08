@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   gap: 56px;
   align-items: center;
-  padding: 64px 0 140px;
+  padding: 64px 0 var(--section-gap);
   position: relative;
 }
 
@@ -82,7 +82,16 @@
   border: 2px solid var(--ink);
 }
 
-@media (max-width: 760px) {
-  .hero { padding: 40px 0 96px; gap: 40px; }
+/* Tablet landscape: still two columns (HANDOFF §9), headline scaled to fit. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .copy { flex: 1 1 0; }
+  .title { font-size: 6.6vw; }
+}
+
+@media (max-width: 899px) {
+  .hero { padding-top: 40px; gap: 40px; }
+}
+
+@media (max-width: 599px) {
   .intro { font-size: 28px; }
 }

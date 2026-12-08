@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
+import { BELOW_SM, useMediaQuery } from '../../hooks/useMediaQuery';
 import { contactTabs, flyer } from '../../content/contact';
 import type { ContactTab } from '../../content/contact';
 import TearTab from './TearTab';
@@ -47,6 +49,27 @@ export default function TearOffFlyer() {
     else showToast("Couldn't copy", tab.value);
   };
 
+  const phone = useMediaQuery(BELOW_SM);
+  const toastSlot = (
+    <div role="status" aria-live="polite" className={s.toastSlot}>
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key={toast.id}
+            className={s.toast}
+            initial={{ opacity: 0, y: 16, rotate: -2 }}
+            animate={{ opacity: 1, y: 0, rotate: -2 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.36 }}
+          >
+            <span className={s.toastTitle}>{toast.title.toUpperCase()}</span>
+            <span className={s.toastNote}>{toast.note}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+
   return (
     <div className={s.column}>
       <div className={s.colHead}>
@@ -85,23 +108,9 @@ export default function TearOffFlyer() {
           )}
         </div>
 
-        <div role="status" aria-live="polite" className={s.toastSlot}>
-          <AnimatePresence>
-            {toast && (
-              <motion.div
-                key={toast.id}
-                className={s.toast}
-                initial={{ opacity: 0, y: 16, rotate: -2 }}
-                animate={{ opacity: 1, y: 0, rotate: -2 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.36 }}
-              >
-                <span className={s.toastTitle}>{toast.title.toUpperCase()}</span>
-                <span className={s.toastNote}>{toast.note}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+        {/* Phones: the toast is pinned to the bottom of the viewport, so it
+            can't live inside the rotated flyer (that would trap position: fixed). */}
+        {phone ? createPortal(toastSlot, document.body) : toastSlot}
       </div>
 
       <button type="button" className={s.restock} onClick={() => setTorn([])} disabled={!torn.length}>

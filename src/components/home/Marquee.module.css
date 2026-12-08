@@ -28,3 +28,7 @@
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none; }
 }
+
+@media (max-width: 599px) {
+  .track { font-size: 14px; }
+}

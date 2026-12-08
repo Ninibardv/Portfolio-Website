@@ -45,6 +45,13 @@
 
 .slot {
   position: relative;
+  /* A pushed folder moves inside its slot; the slot's empty box must not
+     swallow clicks meant for the folder above it. */
+  pointer-events: none;
+}
+
+.slot > * {
+  pointer-events: auto;
 }
 
 /* Each folder after the first tucks under the one before, leaving tab + title strip. */
@@ -294,22 +301,39 @@
   color: var(--ink);
 }
 
-/* Phones: a plain vertical stack — no overlap, contents shown inside each folder. */
-@media (max-width: 760px) {
-  .intro { margin-bottom: 56px; }
-  .stack { padding-bottom: 96px; }
-  .slot + .slot { margin-top: 28px; }
-  .tabRow { padding-left: 0; }
-  .body { height: auto; padding: 22px 24px 26px; }
-  .title { font-size: 28px; }
-  .peeks {
-    position: static;
-    margin-top: 18px;
-    gap: 12px;
-    zoom: .72;
-  }
-  .labelPeek { display: none; }
-  .aboutBody { padding: 36px 24px; gap: 32px; }
-  .storyTitle { font-size: 36px; }
+/* 600–899: staggered tabs kept, peeks ~80% (HANDOFF §9). */
+@media (max-width: 899px) {
+  .intro { margin-bottom: 88px; }
+  /* Smaller and seated higher so they clear the tabs and titles. */
+  .peeks { zoom: .62; top: -140px; align-items: flex-end; }
+  .aboutBody { padding: 36px 28px; gap: 32px; }
+  .storyTitle { font-size: 38px; }
+}
+
+/* < 600: tabs all left, 260px bodies, one polaroid + the label, overlap −150px. */
+@media (max-width: 599px) {
+  .intro { margin-bottom: 72px; }
+  .stack { padding-bottom: 130px; }
+  .slot + .slot { margin-top: -150px; }
+
+  .tabRow { padding-left: 0; justify-content: flex-start !important; }
   .tab { padding: 12px 20px 8px; font-size: 13px; }
+
+  .body { border-radius: 0 20px 20px 20px !important; }
+  .body:not(.aboutBody) { height: 260px; padding: 22px 24px; }
+  .title { font-size: 28px; }
+
+  /* Small, beside the tab and just above the body edge, clear of every title. */
+  .peeks {
+    zoom: .46;
+    top: -150px;
+    align-items: flex-end;
+    left: auto !important;
+    right: 6px !important;
+  }
+  .peeks > :nth-child(2) { display: none; }
+
+  .aboutBody { padding: 32px 22px; }
+  .storyTitle { font-size: 34px; }
+  .file { transform: rotate(1.5deg); }
 }

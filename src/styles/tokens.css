@@ -39,9 +39,16 @@
   /* layout */
   --content-max: 1280px;
   --gutter: 40px;
+  /* Vertical space between home sections (HANDOFF §9). */
+  --section-gap: 140px;
   --divider: 1.5px solid rgba(30,28,26,.14);
 }
 
-@media (max-width: 760px) {
-  :root { --gutter: 20px; }
+/* HANDOFF §9: 40px desktop → 32px tablet → 20px phone. */
+@media (max-width: 1199px) {
+  :root { --gutter: 32px; --section-gap: 104px; }
+}
+
+@media (max-width: 599px) {
+  :root { --gutter: 20px; --section-gap: 72px; }
 }

@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router';
 import { site } from '../../content/site';
+import MobileMenu from './MobileMenu';
 import styles from './Header.module.css';
 
 /**
@@ -17,15 +18,19 @@ export default function Header({ variant = 'inner' }: { variant?: 'home' | 'inne
           <br />
           {site.tagline[1]}
         </div>
-        <nav className={styles.nav} aria-label="Main">
+        <nav className={`${styles.nav} ${styles.wide}`} aria-label="Main">
           <a href="#work" className={styles.link}>Work</a>
           <Link to="/cv" className={styles.link}>About &amp; CV</Link>
           <Link to="/contact" className={styles.pill}>Let's talk</Link>
         </nav>
-        <div className={styles.end}>
+        <div className={`${styles.end} ${styles.wide}`}>
           {site.location}
           <br />
           {site.status}
+        </div>
+        <div className={styles.compact}>
+          <Link to="/contact" className={styles.pill}>Let's talk</Link>
+          <MobileMenu />
         </div>
       </header>
     );
@@ -39,12 +44,15 @@ export default function Header({ variant = 'inner' }: { variant?: 'home' | 'inne
       <nav className={styles.nav} aria-label="Main">
         <Link
           to="/work/product-design"
-          className={`${styles.link} ${pathname.startsWith('/work') ? styles.active : ''}`}
+          className={`${styles.link} ${styles.wide} ${pathname.startsWith('/work') ? styles.active : ''}`}
           aria-current={pathname.startsWith('/work') ? 'page' : undefined}
         >
           Work
         </Link>
-        <NavLink to="/cv" className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>
+        <NavLink
+          to="/cv"
+          className={({ isActive }) => `${styles.link} ${styles.wide} ${isActive ? styles.active : ''}`}
+        >
           CV
         </NavLink>
         <Link
@@ -54,6 +62,7 @@ export default function Header({ variant = 'inner' }: { variant?: 'home' | 'inne
         >
           Let's talk
         </Link>
+        <MobileMenu />
       </nav>
     </header>
   );

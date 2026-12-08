@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useReducedMotion } from 'motion/react';
-import { PHONE, useMediaQuery } from '../../../hooks/useMediaQuery';
+import { BELOW_MD, BELOW_SM, useMediaQuery } from '../../../hooks/useMediaQuery';
+import { scrollToElement } from '../../../app/smoothScroll';
 import { shelf } from '../../../content/cv';
 import type { ShelfItem, Skill, SpineLook } from '../../../content/cv';
 import BookSpine from './BookSpine';
@@ -15,15 +15,17 @@ const books = shelf.filter(isBook);
 export default function Bookshelf() {
   const [sel, setSel] = useState(books[0].n);
   const current = books.find((b) => b.n === sel) ?? books[0];
-  const phone = useMediaQuery(PHONE);
-  const reduce = useReducedMotion();
+  const stacked = useMediaQuery(BELOW_MD);
+  const phone = useMediaQuery(BELOW_SM);
 
   const pick = (n: number) => {
     setSel(n);
-    // On phones the card sits above the shelf, out of view: bring it up.
-    if (phone) {
-      document.getElementById('skill-detail')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    }
+    // Stacked layout: the card sits under the shelf — bring it into view if it isn't.
+    if (!stacked) return;
+    const card = document.getElementById('skill-detail');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) scrollToElement(card);
   };
 
   return (
@@ -51,7 +53,13 @@ export default function Bookshelf() {
           <div className={s.books} role="group" aria-label="Skills">
             {shelf.map((item, i) =>
               isBook(item) ? (
-                <BookSpine key={item.n} skill={item} selected={item.n === sel} onPick={() => pick(item.n)} />
+                <BookSpine
+                  key={item.n}
+                  skill={item}
+                  selected={item.n === sel}
+                  onPick={() => pick(item.n)}
+                  pull={phone ? 16 : 36}
+                />
               ) : (
                 <div
                   key={`sheet-${i}`}

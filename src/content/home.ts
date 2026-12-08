@@ -106,3 +106,43 @@ export const footerLinks = [
   { label: 'GitHub', href: '[https://github.com/you]' },
   { label: 'LinkedIn', href: '[https://linkedin.com/in/you]' },
 ];
+
+/** "How I work" — one card drawn at four fidelities. */
+export const howIWork = {
+  kicker: 'HOW I WORK',
+  title: 'From sketch',
+  titleAccent: 'to shipped',
+  note: "no hand-off gap — it's all me ✶",
+  steps: [
+    { step: '01 — SKETCH', title: 'Understand', text: 'Talk to people, find the real problem, sketch fast.' },
+    { step: '02 — WIREFRAME', title: 'Structure', text: 'Flows and layout in Figma, tested before any colour.' },
+    { step: '03 — UI', title: 'Design', text: 'Type, colour and motion — one system, every state.' },
+    { step: '04 — CODE', title: 'Build & ship', text: 'The same card in React or SwiftUI — then measure, iterate.' },
+  ],
+  /** The sample card shown in the UI and code frames. */
+  card: {
+    name: 'Hi, Mari',
+    role: 'Product designer · Tbilisi',
+    text: 'Three projects shipped this year. Open to a coffee and a new folder.',
+    button: 'Say hello',
+    file: 'HelloCard.tsx',
+  },
+};
+
+/** "Right now" — the desk collage. */
+export const rightNow = {
+  kicker: 'CURRENTLY ON MY DESK',
+  title: 'Right',
+  titleAccent: 'now.',
+  text: "What I'm learning, building, reading and playing on repeat — the things that end up in the next folder.",
+  updated: 'UPDATED [MONTH 2026]',
+  learning: ['[ e.g. visionOS ]', '[ e.g. shaders ]', '[ e.g. motion design ]'],
+  building: '[ side project ]',
+  reading: {
+    title: 'East of Eden',
+    image: '/images/east-of-eden-quote',
+    alt: 'A line from East of Eden stitched over a blue watercolour sky',
+  },
+  playing: { song: '[song]', artist: '[artist]', side: 'SIDE A · 33⅓ RPM' },
+  openTo: 'open to: [coffee chats, freelance, new team]',
+};

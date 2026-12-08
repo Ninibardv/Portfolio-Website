@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { FocusEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 import { about, folders, stackIntro } from '../../content/home';
 import { site } from '../../content/site';
 import { easeOut, folderSpring } from '../../motion/springs';
-import { PHONE, useMediaQuery } from '../../hooks/useMediaQuery';
+import { BELOW_MD, BELOW_SM, TOUCH, useMediaQuery } from '../../hooks/useMediaQuery';
 import Folder, { FolderShell } from './Folder';
 import type { FolderState } from './Folder';
 import styles from './FolderStack.module.css';
@@ -27,18 +27,30 @@ function stateFor(i: number, hovered: number | null): FolderState {
   return i > hovered ? 'pushed' : 'rest';
 }
 
-const offset: Record<FolderState, number> = { rest: 0, open: -10, pushed: 160 };
-
 /**
  * Four overlapping folders. Hovering (or focusing) one lifts it and pushes
- * every folder after it down by 160px so its contents show.
+ * every folder after it down so its contents show.
+ *
+ * Touch screens and windows under 900px work as an accordion instead
+ * (HANDOFF §9): tap a folder to open it, tap it again to go in. The first
+ * folder starts open so people see what's inside.
  */
 export default function FolderStack() {
-  const reduce = useReducedMotion();
-  const phone = useMediaQuery(PHONE);
+  const tapMode = useMediaQuery(`${TOUCH}, ${BELOW_MD}`);
+  const small = useMediaQuery(BELOW_SM);
   const [hovered, setHovered] = useState<number | null>(null);
-  // Phones get a plain vertical stack: nothing to expand, descriptions always shown.
-  const active = reduce || phone ? null : hovered;
+  const [opened, setOpened] = useState<number | null>(0);
+  const active = tapMode ? opened : hovered;
+
+  // Phones: shorter bodies, so a shorter push; motion distances ~40% smaller.
+  const offset: Record<FolderState, number> = { rest: 0, open: small ? -6 : -10, pushed: small ? 130 : 160 };
+  const lift = small ? 22 : 36;
+
+  const tapToOpen = (i: number) => (e: React.MouseEvent) => {
+    if (!tapMode || opened === i) return;
+    e.preventDefault();
+    setOpened(i);
+  };
 
   const leaveOnBlur = (e: FocusEvent<HTMLElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(null);
@@ -52,12 +64,12 @@ export default function FolderStack() {
         variants={slideUp}
         className={styles.slot}
         style={{ zIndex: i + 1 }}
-        onMouseEnter={() => setHovered(i)}
-        onFocus={() => setHovered(i)}
+        onMouseEnter={tapMode ? undefined : () => setHovered(i)}
+        onFocus={tapMode ? undefined : () => setHovered(i)}
       >
+        {/* Under reduced motion MotionConfig makes this jump instead of spring. */}
         <motion.div initial={false} animate={{ y: offset[state] }} transition={folderSpring}>
-          {/* Description still reveals under reduced motion; only movement is dropped. */}
-          {child(phone || (reduce && hovered === i) ? 'open' : state)}
+          {child(state)}
         </motion.div>
       </motion.div>
     );
@@ -84,7 +96,9 @@ export default function FolderStack() {
         onMouseLeave={() => setHovered(null)}
         onBlur={leaveOnBlur}
       >
-        {folders.map((f, i) => slot(i, (state) => <Folder folder={f} state={state} still={phone} />))}
+        {folders.map((f, i) =>
+          slot(i, (state) => <Folder folder={f} state={state} lift={lift} onClick={tapToOpen(i)} />),
+        )}
 
         {slot(folders.length, () => (
           <div id="about">

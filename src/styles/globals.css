@@ -16,7 +16,13 @@ body {
   background-image: radial-gradient(rgba(60,45,30,.07) 1px, transparent 1px);
   background-size: 6px 6px;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+}
+
+/* No sideways scroll from tilted paper (HANDOFF §9). `clip`, unlike `hidden`,
+   makes no scroll container, so iOS can't pan sideways and sticky still works. */
+html,
+body {
+  overflow-x: clip;
 }
 
 a { color: var(--ink); }

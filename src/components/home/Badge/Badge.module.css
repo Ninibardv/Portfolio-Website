@@ -249,7 +249,22 @@
  * Hero stacks below 1156px (560 + 56 + 460 + gutters): the badge sits under
  * the copy, too far from the marquee, so it gets a short strap on a pushpin.
  */
-@media (max-width: 1155px) {
+/* Tablet landscape: two columns, badge at 85%. The longer hidden strap keeps it
+   hanging from behind the marquee after scaling. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .stage {
+    flex: 0 0 391px;
+    --strap-hidden: 320px;
+  }
+
+  .sway {
+    width: 450px;
+    zoom: .85;
+  }
+}
+
+/* < 900px: badge under the text, short strap held by a pushpin (HANDOFF §9). */
+@media (max-width: 899px) {
   .stage {
     --strap-hidden: 0px;
     flex-basis: 100%;
@@ -257,7 +272,10 @@
   }
 
   .sway {
+    width: 450px;
     margin-top: 0;
+    zoom: .78;
+    animation-name: sway-small;
   }
 
   .lanyard {
@@ -275,8 +293,12 @@
   }
 }
 
-@media (max-width: 480px) {
-  .card { gap: 14px; padding: 20px 16px 18px; }
-  .photoCol { flex-basis: 100px; }
-  .title { font-size: 32px; }
+@media (max-width: 599px) {
+  .sway { zoom: .74; }
+}
+
+/* Smaller swing on phones. */
+@keyframes sway-small {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1deg); }
 }

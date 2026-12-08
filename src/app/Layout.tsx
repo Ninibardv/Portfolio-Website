@@ -1,29 +1,27 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { MotionConfig, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { scrollToElement, setLenis } from './smoothScroll';
 
 /** Lenis smooth scroll, off when the visitor asks for reduced motion. */
 function useSmoothScroll() {
   const reduce = useReducedMotion();
-  const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {
     if (reduce) return;
     const instance = new Lenis({ autoRaf: true, anchors: true });
-    lenis.current = instance;
+    setLenis(instance);
     return () => {
       instance.destroy();
-      lenis.current = null;
+      setLenis(null);
     };
   }, [reduce]);
-
-  return lenis;
 }
 
 export default function Layout() {
-  const lenis = useSmoothScroll();
+  useSmoothScroll();
   const { pathname, hash } = useLocation();
 
   // Arriving on a page with a hash (e.g. "/#work" from a breadcrumb): glide to it.
@@ -31,12 +29,10 @@ export default function Layout() {
     if (!hash) return;
     const id = requestAnimationFrame(() => {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (!target) return;
-      if (lenis.current) lenis.current.scrollTo(target, { offset: -24 });
-      else target.scrollIntoView();
+      if (target) scrollToElement(target);
     });
     return () => cancelAnimationFrame(id);
-  }, [pathname, hash, lenis]);
+  }, [pathname, hash]);
 
   return (
     <MotionConfig reducedMotion="user">
