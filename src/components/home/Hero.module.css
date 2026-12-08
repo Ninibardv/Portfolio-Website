@@ -21,7 +21,8 @@
   font-family: var(--f-hand);
   font-size: 34px;
   color: var(--ink-soft);
-  transform: rotate(-2deg);
+  /* Standalone rotate, so the scroll-out translate can't overwrite it. */
+  rotate: -2deg;
   transform-origin: left;
 }
 

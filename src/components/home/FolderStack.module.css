@@ -21,6 +21,20 @@
   line-height: 1;
 }
 
+/* Each heading word sits in a clip box it rises out of. The padding leaves room
+   for descenders and the italic overhang; the negative margin cancels it. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 .08em .14em;
+  margin: 0 -.08em -.14em;
+}
+
+.word {
+  display: inline-block;
+}
+
 .hint {
   margin: 0;
   font-family: var(--f-mono);

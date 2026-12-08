@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { FocusEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
@@ -16,10 +16,55 @@ const stack: Variants = {
   shown: { transition: { staggerChildren: 0.12 } },
 };
 
-const slideUp: Variants = {
-  hidden: { opacity: 0, y: 80 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeOut } },
+// Folders are dealt onto the desk: each flies in from below, alternating
+// sides and tilts, and lands with a small bounce.
+const deal: Variants = {
+  hidden: (i: number) => ({
+    opacity: 0,
+    x: i % 2 ? 48 : -48,
+    y: 160,
+    rotate: i % 2 ? 6 : -6,
+    scale: 0.92,
+  }),
+  shown: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    rotate: 0,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 110, damping: 15, mass: 0.9, opacity: { duration: 0.4 } },
+  },
 };
+
+// Heading words rise out of a mask, one after another; the hint follows.
+const headingWords: Variants = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.08 } },
+};
+const word: Variants = {
+  hidden: { y: '110%' },
+  shown: { y: 0, transition: { duration: 0.8, ease: easeOut } },
+};
+const hintIn: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut, delay: 0.35 } },
+};
+
+/** Splits a phrase into masked words for the heading reveal. */
+function Words({ text, accent, after = '' }: { text: string; accent?: boolean; after?: string }) {
+  const words = text.split(' ');
+  return words.map((w, i) => (
+    <Fragment key={w + i}>
+      {i > 0 && ' '}
+      <span className={styles.mask}>
+        <motion.span variants={word} className={styles.word}>
+          {accent ? <em>{w}</em> : w}
+          {i === words.length - 1 && after}
+        </motion.span>
+      </span>
+    </Fragment>
+  ));
+}
 
 function stateFor(i: number, hovered: number | null): FolderState {
   if (hovered === null) return 'rest';
@@ -61,7 +106,8 @@ export default function FolderStack() {
     return (
       <motion.div
         key={i}
-        variants={slideUp}
+        variants={deal}
+        custom={i}
         className={styles.slot}
         style={{ zIndex: i + 1 }}
         onMouseEnter={tapMode ? undefined : () => setHovered(i)}
@@ -77,15 +123,21 @@ export default function FolderStack() {
 
   return (
     <section id="work" className={styles.section}>
-      <div className={styles.intro}>
-        <h2 className={styles.heading}>
-          {stackIntro.title} <em>{stackIntro.titleAccent}</em>.
+      <motion.div
+        className={styles.intro}
+        variants={headingWords}
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.8 }}
+      >
+        <h2 className={styles.heading} aria-label={`${stackIntro.title} ${stackIntro.titleAccent}.`}>
+          <Words text={stackIntro.title} /> <Words text={stackIntro.titleAccent} accent after="." />
         </h2>
-        <p className={styles.hint}>
+        <motion.p className={styles.hint} variants={hintIn}>
           <span className={styles.hintPointer}>{stackIntro.hint}</span>
           <span className={styles.hintTouch}>{stackIntro.hintTouch}</span>
-        </p>
-      </div>
+        </motion.p>
+      </motion.div>
 
       <motion.div
         className={styles.stack}

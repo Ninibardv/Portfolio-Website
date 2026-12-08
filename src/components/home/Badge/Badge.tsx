@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useSpring } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'motion/react';
 import type { PanInfo } from 'motion/react';
 import { badge, site } from '../../../content/site';
 import { Pushpin, StarSticker } from '../../paper';
@@ -13,11 +13,16 @@ import styles from './Badge.module.css';
 const swing = { stiffness: 120, damping: 9, mass: 0.9 };
 const MAX_ANGLE = 28;
 const MAX_STRETCH = 26;
+// Scroll kick: px/s of scroll velocity → degrees / px of lag.
+const KICK_ANGLE = 7;
+const KICK_DROP = 18;
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /**
  * Lanyard badge. Idles with a slow CSS sway from the strap's top; visitors can
  * grab the card and pull it — the whole assembly pivots from the strap and
- * springs back on release.
+ * springs back on release. Scrolling flicks it too: the card lags behind the
+ * page and wobbles back to rest when the scroll stops.
  */
 export default function Badge() {
   const reduce = useReducedMotion();
@@ -25,6 +30,19 @@ export default function Badge() {
   const [held, setHeld] = useState(false);
   const rotate = useSpring(0, swing);
   const y = useSpring(0, swing);
+
+  const { scrollY } = useScroll();
+  const velocity = useVelocity(scrollY);
+  const kickRotate = useSpring(
+    useTransform(velocity, (v) => (reduce ? 0 : clamp(v * 0.003, -KICK_ANGLE, KICK_ANGLE))),
+    swing,
+  );
+  const kickY = useSpring(
+    useTransform(velocity, (v) => (reduce ? 0 : clamp(v * 0.012, -KICK_DROP / 2, KICK_DROP))),
+    swing,
+  );
+  const totalRotate = useTransform(() => rotate.get() + kickRotate.get());
+  const totalY = useTransform(() => y.get() + kickY.get());
 
   const onPan = (_: PointerEvent, info: PanInfo) => {
     // Pivot sits at the top of the strap, so the lever is the assembly height.
@@ -49,7 +67,7 @@ export default function Badge() {
       <StarSticker size={54} className={styles.starSmall} />
 
       <div className={`${styles.sway} ${held ? styles.paused : ''}`}>
-        <motion.div ref={assembly} className={styles.assembly} style={{ rotate, y }}>
+        <motion.div ref={assembly} className={styles.assembly} style={{ rotate: totalRotate, y: totalY }}>
           {/* Only shown when the hero stacks and the strap can't reach the marquee. */}
           <Pushpin className={styles.pin} />
           <Lanyard text={badge.strap} />
