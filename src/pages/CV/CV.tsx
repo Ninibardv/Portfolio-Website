@@ -6,6 +6,7 @@ import PageShell from '../../components/layout/PageShell';
 import FileHeader from '../../components/cv/FileHeader';
 import ExperienceTimeline from '../../components/cv/ExperienceTimeline';
 import Bookshelf from '../../components/cv/Bookshelf/Shelf';
+import { STAR } from '../../components/paper/star';
 import Reveal from '../../components/motion/Reveal';
 import { revealStagger, revealUp } from '../../motion/reveal';
 import s from '../../components/cv/cv.module.css';
@@ -64,7 +65,10 @@ export default function CV() {
           <span className={s.lbl}>05 — Soft skills</span>
           <ul className={s.softSkillsList}>
             {softSkills.map((r) => (
-              <li key={r}>{r}</li>
+              <li key={r}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>
+                {r}
+              </li>
             ))}
           </ul>
         </motion.div>

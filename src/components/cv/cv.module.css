@@ -409,8 +409,27 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 16px;
-  line-height: 1.7;
+  font-family: var(--f-serif);
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.softSkillsList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed rgba(30,28,26,.35);
+}
+
+.softSkillsList li:first-child { padding-top: 0; }
+.softSkillsList li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.softSkillsList svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: var(--pink-deep);
 }
 
 /* ---------- CTA band ---------- */

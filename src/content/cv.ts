@@ -19,7 +19,9 @@ export interface Job {
   dates: string;
   role: string;
   company: string;
+  /** Contract and work mode, e.g. 'Part-time · Hybrid'. */
   type: string;
+  location: string;
   did: string[];
   tags: string[];
   color: string;
@@ -33,7 +35,8 @@ export const jobs: Job[] = [
     color: '#F2B3C3',
     role: 'Frontend Developer',
     company: 'The Design Mall',
-    type: 'Tbilisi, Georgia',
+    type: 'Full-time',
+    location: 'Tbilisi, Georgia',
     did: [
       'Developing and maintaining the company website',
       'Turning designs into responsive, pixel-accurate UI',
@@ -46,7 +49,8 @@ export const jobs: Job[] = [
     color: '#C3D0DC',
     role: 'UI/UX Designer',
     company: 'Upwork',
-    type: 'Freelance · Tbilisi, Georgia',
+    type: 'Freelance',
+    location: 'Tbilisi, Georgia',
     did: ['Client-based UI/UX projects, concept to design in Figma', 'Client communication & iteration'],
     tags: ['Figma', 'UI/UX', 'Client work'],
   },
@@ -55,7 +59,8 @@ export const jobs: Job[] = [
     color: '#DCD3C3',
     role: 'UI/UX Designer',
     company: 'ROWIX',
-    type: 'Tbilisi, Georgia',
+    type: 'Part-time · Hybrid',
+    location: 'Tbilisi, Georgia',
     did: [
       'User-centered interface design across platforms',
       'Building clear layouts, flows and a design system',
@@ -68,7 +73,8 @@ export const jobs: Job[] = [
     color: '#F2B3C3',
     role: 'Website Optimization Specialist',
     company: 'Dressup Group',
-    type: 'Tbilisi, Georgia',
+    type: 'Full-time · On-site',
+    location: 'Tbilisi, Georgia',
     did: [
       'Site operations & design management via PrestaShop',
       'Design research and analysis',
@@ -81,7 +87,8 @@ export const jobs: Job[] = [
     color: '#C3D0DC',
     role: 'IT Specialist',
     company: 'Ministry of Foreign Affairs of Georgia',
-    type: 'Tbilisi, Georgia',
+    type: 'Full-time · On-site',
+    location: 'Tbilisi, Georgia',
     did: [
       'Operating systems / MS Windows / Active Directory',
       'Helpdesk support & user call handling',
@@ -190,6 +197,13 @@ export const languages: [string, string][] = [
   ['Russian', 'B2+'],
 ];
 
-export const softSkills = ['Logical thinking', 'Detail oriented', 'Multi-tasking'];
+export const softSkills = [
+  'Logical thinking',
+  'Detail oriented',
+  'Multi-tasking',
+  'Problem solving',
+  'Client communication',
+  'Always learning',
+];
 
 export const cvCta = 'Like what’s in the file?';

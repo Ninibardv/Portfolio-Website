@@ -45,6 +45,7 @@ export default function ExperienceTimeline() {
                 <h3 className={s.jobRole}>{j.role}</h3>
                 <span className={s.jobCo}>{j.company}</span>
                 <span className={s.jobType}>{j.type}</span>
+                <span className={s.jobType}>{j.location}</span>
               </div>
               <div className={s.jobWhat}>
                 <span className={s.lbl}>What I did</span>
