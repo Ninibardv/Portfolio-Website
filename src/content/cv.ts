@@ -35,7 +35,7 @@ export const jobs: Job[] = [
     color: '#F2B3C3',
     role: 'Frontend Developer',
     company: 'The Design Mall',
-    type: 'Full-time',
+    type: 'Full-time · On-site',
     location: 'Tbilisi, Georgia',
     did: [
       'Developing and maintaining the company website',
@@ -49,7 +49,7 @@ export const jobs: Job[] = [
     color: '#C3D0DC',
     role: 'UI/UX Designer',
     company: 'Upwork',
-    type: 'Freelance',
+    type: 'Freelance · Remote',
     location: 'Tbilisi, Georgia',
     did: ['Client-based UI/UX projects, concept to design in Figma', 'Client communication & iteration'],
     tags: ['Figma', 'UI/UX', 'Client work'],
