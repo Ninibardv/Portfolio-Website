@@ -64,9 +64,13 @@ function Notebook() {
           strokeLinecap="round"
         >
           <path d="M8 8 C 60 5, 110 9, 152 7 C 154 40, 151 75, 153 102 C 100 104, 50 100, 7 103 C 5 70, 9 40, 8 8 Z" />
-          <path d="M22 26 C 60 24, 90 27, 120 25" />
-          <path d="M22 44 c 20 -2 40 2 60 0" />
-          <path d="M22 70 C 50 68, 80 71, 110 69 C 111 78, 110 84, 111 90 C 80 92, 50 89, 21 91 Z" />
+          {/* Two players on their platforms, a star to reach together. */}
+          <path d="M12 86 C 35 84, 55 87, 72 85 M96 72 C 115 70, 132 73, 148 71" />
+          <path d="M30 84 C 29 74, 30 68, 31 62 C 38 60, 46 61, 52 62 C 53 70, 52 78, 53 84" fill="var(--pink)" />
+          <path d="M112 70 C 111 61, 112 54, 113 48 C 120 46, 128 47, 134 48 C 135 56, 134 64, 135 70" fill="var(--blue)" />
+          <path d="M38 69 v3 M45 69 v3 M120 55 v3 M127 55 v3" />
+          <path d="M82 18 l3.5 9.5 L95 31 l-9.5 3.5 L82 44 l-3.5 -9.5 L69 31 l9.5 -3.5 Z" fill="var(--note-yellow)" />
+          <path d="M58 56 C 62 50, 66 47, 70 46 M106 44 C 102 40, 99 39, 96 39" strokeDasharray="1 5" />
         </svg>
       </div>
     </motion.div>
@@ -86,7 +90,7 @@ function Reading() {
 
 function Record() {
   const { song, artist, side } = rightNow.playing;
-  const label = `NOW PLAYING · ${song.toUpperCase()} · ${artist.toUpperCase()} ·`;
+  const label = `NOW PLAYING · ${song.toUpperCase()} · `;
   return (
     <motion.div className={`${s.obj} ${s.record}`} variants={placeOnDesk} custom={2}>
       <div className={s.sleeve}>
@@ -106,7 +110,8 @@ function Record() {
               <path id="vinyl-label-path" d="M46 46 m -32 0 a 32 32 0 1 1 64 0 a 32 32 0 1 1 -64 0" />
             </defs>
             <text fontFamily="Space Mono, monospace" fontSize="7.5" letterSpacing="1.6" fill="var(--pink)">
-              <textPath href="#vinyl-label-path">{label}</textPath>
+              {/* Stretched to the ring's length (2π·32), so any song title closes the loop. */}
+              <textPath href="#vinyl-label-path" textLength="200">{label}</textPath>
             </text>
           </svg>
           <div className={s.hole} />
