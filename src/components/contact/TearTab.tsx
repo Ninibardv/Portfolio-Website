@@ -16,11 +16,14 @@ export default function TearTab({
   disabled,
   onTear,
   onTorn,
+  onPeek,
 }: {
   tab: ContactTab;
   disabled: boolean;
   onTear: () => void;
   onTorn: () => void;
+  /** Hovered or focused: the flyer shows this contact upright. */
+  onPeek: () => void;
 }) {
   const reduce = useReducedMotion();
   const [tearing, setTearing] = useState(false);
@@ -37,6 +40,8 @@ export default function TearTab({
     <motion.button
       type="button"
       className={s.tearTab}
+      onPointerEnter={onPeek}
+      onFocus={onPeek}
       onClick={() => {
         // A pull that didn't reach the threshold shouldn't count as a click.
         if (dragged.current) return;

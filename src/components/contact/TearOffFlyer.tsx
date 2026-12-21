@@ -31,6 +31,8 @@ async function act(tab: ContactTab) {
 export default function TearOffFlyer() {
   const [torn, setTorn] = useState<number[]>([]);
   const [tearing, setTearing] = useState<number | null>(null);
+  // The tab being pointed at, spelled out upright on the flyer: the tabs read sideways.
+  const [peek, setPeek] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
 
@@ -39,12 +41,17 @@ export default function TearOffFlyer() {
   const showToast = (title: string, note: string) => {
     window.clearTimeout(toastTimer.current);
     setToast({ id: Date.now(), title, note });
-    toastTimer.current = window.setTimeout(() => setToast(null), 2400);
+    toastTimer.current = window.setTimeout(() => {
+      setToast(null);
+      setPeek(null);
+    }, 2400);
   };
 
   const onTear = async (i: number) => {
     const tab = contactTabs[i];
     setTearing(i);
+    // Touch has no hover: a tapped tab is spelled out while its toast shows.
+    setPeek(i);
     const ok = await act(tab);
     if (ok) showToast(tab.toast[0], tab.toast[1]);
     else showToast("Couldn't copy", tab.value);
@@ -92,10 +99,21 @@ export default function TearOffFlyer() {
             <br />
             {flyer.titleAfter}
           </span>
-          <span className={s.flyerBody}>{flyer.body}</span>
+          <div className={s.flyerSwap}>
+            <span className={`${s.flyerBody} ${peek !== null ? s.swapOut : ''}`}>{flyer.body}</span>
+            {contactTabs.map((tab, i) => (
+              <span key={tab.kind} aria-hidden="true" className={`${s.peek} ${peek === i ? '' : s.swapOut}`}>
+                <span className={s.peekKind}>{tab.kind}</span>
+                <span className={s.peekValue}>{tab.value}</span>
+              </span>
+            ))}
+          </div>
         </div>
 
-        <motion.div className={s.tabs} {...enterWhen(seen, { opacity: 0, y: -14 }, at(0.7))}>
+        <motion.div className={s.tabs}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setPeek(null)}
+          onBlur={() => setPeek(null)}
+          {...enterWhen(seen, { opacity: 0, y: -14 }, at(0.7))}>
           {contactTabs.map((tab, i) =>
             torn.includes(i) ? (
               <div key={tab.kind} aria-hidden="true" className={s.stub} />
@@ -104,6 +122,7 @@ export default function TearOffFlyer() {
                 key={tab.kind}
                 tab={tab}
                 disabled={tearing !== null}
+                onPeek={() => setPeek(i)}
                 onTear={() => onTear(i)}
                 onTorn={() => {
                   setTorn((t) => [...t, i]);

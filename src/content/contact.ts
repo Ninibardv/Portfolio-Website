@@ -22,7 +22,7 @@ export const flyer = {
   titleBefore: 'designer',
   titleAmp: '&',
   titleAfter: 'developer',
-  body: 'Apps, websites and design systems - designed and built by one person. Take my number with you.',
+  body: 'Apps, websites and design systems\u00a0- designed and built by one person. Take my number with you.',
 };
 
 export interface ContactTab {

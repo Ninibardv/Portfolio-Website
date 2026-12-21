@@ -195,10 +195,46 @@
 }
 
 .flyerBody {
+  text-wrap: balance;
   max-width: 340px;
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink-soft);
+}
+
+/* The body copy and each contact share one spot and cross-fade. */
+.flyerSwap {
+  container-type: inline-size;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.flyerSwap > * {
+  grid-area: 1 / 1;
+  transition: opacity .2s;
+}
+
+.flyerSwap > .swapOut { opacity: 0; }
+
+.peek {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.peekKind {
+  font: 400 12px/1.2 var(--f-mono);
+  letter-spacing: .1em;
+  color: var(--pink-deep);
+}
+
+/* Sized to the flyer, so the full email stays on one line on phones too. */
+.peekValue {
+  font: 600 clamp(14px, 6.6cqi, 28px)/1.2 var(--f-body);
+  letter-spacing: -.01em;
+  white-space: nowrap;
 }
 
 .tabs {
