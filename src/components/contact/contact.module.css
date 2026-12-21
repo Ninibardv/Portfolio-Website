@@ -182,7 +182,8 @@
 .tearTab {
   flex: 1 1 0;
   min-width: 0;
-  height: 230px;
+  /* Room for the full email address above the torn edge. */
+  height: 256px;
   padding: 16px 0 24px;
   border: 0;
   border-top: 2px dashed #CFC6B8;
@@ -534,15 +535,6 @@
 }
 
 /* ---------- Responsive (HANDOFF §9) ---------- */
-.flyer { container: flyer / inline-size; }
-
-/* Flyer narrower than 6 × 48px: two fringes of three, like a double-cut flyer. */
-@container flyer (max-width: 300px) {
-  .tabs { flex-wrap: wrap; row-gap: 8px; }
-  .tearTab, .stub { flex: 0 0 calc((100% - 10px) / 3); }
-  .tearTab { height: 160px; }
-}
-
 /* ≥ 900: flyer and letter side by side; below, stacked (hero → flyer → letter). */
 @media (min-width: 900px) {
   /* Mockup bases (460 / 520) kept; no wrap, so both shrink together. */

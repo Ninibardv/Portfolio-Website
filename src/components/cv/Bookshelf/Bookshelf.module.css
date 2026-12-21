@@ -155,7 +155,7 @@
   font-size: 13px;
 }
 
-.years {
+.usedAt {
   font-family: var(--f-hand);
   font-size: 22px;
   color: var(--pink-deep);
@@ -327,5 +327,8 @@
 @media (max-width: 599px) {
   .tags { display: none; }
   .band { width: 46px; }
-  .title { font-size: 18px; }
+  /* Long titles take two lines instead of being cut off. */
+  .title { font-size: 18px; line-height: 1.15; white-space: normal; padding: 0 8px; }
+  /* Slim end caps: the title needs the room. */
+  .spine > :last-child { max-width: 14px; }
 }

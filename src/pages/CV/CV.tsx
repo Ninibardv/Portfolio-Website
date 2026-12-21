@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { cvCta, education, languages, recognition } from '../../content/cv';
+import { cvCta, education, languages, softSkills } from '../../content/cv';
 import { site } from '../../content/site';
 import PageMeta from '../../components/layout/PageMeta';
 import PageShell from '../../components/layout/PageShell';
@@ -21,7 +21,7 @@ export default function CV() {
 
       <motion.section
         className={s.extras}
-        aria-label="Education, languages and recognition"
+        aria-label="Education, languages and soft skills"
         initial="hidden"
         whileInView="shown"
         variants={revealStagger(0.12)}
@@ -49,20 +49,19 @@ export default function CV() {
         <motion.div className={`${s.card} ${s.languages}`} variants={revealUp}>
           <span className={s.lbl}>04 — Languages</span>
           <dl className={s.langRows}>
-            {languages.rows.map(([lang, level]) => (
+            {languages.map(([lang, level]) => (
               <div key={lang}>
                 <dt>{lang}</dt>
                 <dd>{level}</dd>
               </div>
             ))}
           </dl>
-          <span className={s.learning}>{languages.learning}</span>
         </motion.div>
 
-        <motion.div className={`${s.card} ${s.recognition}`} variants={revealUp}>
-          <span className={s.lbl}>05 — Recognition &amp; side projects</span>
-          <ul className={s.recognitionList}>
-            {recognition.map((r) => (
+        <motion.div className={`${s.card} ${s.softSkills}`} variants={revealUp}>
+          <span className={s.lbl}>05 — Soft skills</span>
+          <ul className={s.softSkillsList}>
+            {softSkills.map((r) => (
               <li key={r}>{r}</li>
             ))}
           </ul>

@@ -371,21 +371,15 @@
 
 .langRows dd { margin: 0; }
 
-.learning {
-  margin-top: 6px;
-  font-family: var(--f-hand);
-  font-size: 24px;
-}
-
-.recognition {
+.softSkills {
   gap: 14px;
   border-radius: 20px;
   background: var(--blue);
 }
 
-.recognition .lbl { color: var(--ink-2); }
+.softSkills .lbl { color: var(--ink-2); }
 
-.recognitionList {
+.softSkillsList {
   margin: 0;
   padding: 0;
   list-style: none;

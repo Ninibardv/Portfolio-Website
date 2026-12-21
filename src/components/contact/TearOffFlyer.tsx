@@ -27,7 +27,7 @@ async function act(tab: ContactTab) {
   return true;
 }
 
-/** Pinned "available for work" flyer with six tear-off contact tabs. */
+/** Pinned "available for work" flyer with tear-off contact tabs. */
 export default function TearOffFlyer() {
   const [torn, setTorn] = useState<number[]>([]);
   const [tearing, setTearing] = useState<number | null>(null);

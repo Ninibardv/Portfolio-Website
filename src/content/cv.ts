@@ -1,4 +1,4 @@
-// CV page copy. [BRACKETED] text is placeholder copy to be replaced.
+// CV page copy. Keep it in step with public/cv.pdf.
 // Never ship invented metrics.
 
 export const cvHeader = {
@@ -9,7 +9,7 @@ export const cvHeader = {
   roleAmp: '&',
   roleAfter: 'frontend / iOS developer',
   summary:
-    '[2–3 sentence summary: years of experience, the kind of products you work on, and what makes you different — designing and building.]',
+    'UI/UX designer and frontend developer with an IT background. I design user-centered interfaces in Figma and build them for the web, with iOS experience in Swift.',
   /** Source: images-src/cv/nini.jpg. */
   photo: '/images/cv/nini',
   stamp: ['OPEN TO', 'WORK', '2026'],
@@ -27,46 +27,71 @@ export interface Job {
   projectSlug?: string;
 }
 
-const did = [
-  '[What you owned — e.g. led the redesign of X]',
-  '[Impact — what changed, with a number if you have one]',
-  '[How you worked — team, process, shipping]',
-];
-
 export const jobs: Job[] = [
   {
-    dates: '[2025 — NOW]',
+    dates: '2026 — NOW',
     color: '#F2B3C3',
-    role: '[Product Designer & Frontend Dev]',
-    company: '[Company]',
-    type: '[Full-time · Tbilisi / Remote]',
-    did,
-    tags: ['Figma', 'React', 'Design system'],
-    projectSlug: 'product-design/design-01',
+    role: 'Frontend Developer',
+    company: 'The Design Mall',
+    type: 'Tbilisi',
+    did: [
+      'Developing and maintaining the company website',
+      'Turning designs into responsive, pixel-accurate UI',
+      'Improving site performance, usability and consistency',
+    ],
+    tags: ['Frontend', 'Responsive UI', 'Performance'],
   },
   {
-    dates: '[2023 — 2025]',
+    dates: '2025 — NOW',
     color: '#C3D0DC',
-    role: '[iOS Developer]',
-    company: '[Company]',
-    type: '[Full-time · Tbilisi]',
-    did,
-    tags: ['SwiftUI', 'UIKit', 'App Store'],
-    projectSlug: 'ios/ios-01',
+    role: 'UI/UX Designer',
+    company: 'Upwork',
+    type: 'Freelance · Tbilisi',
+    did: ['Client-based UI/UX projects, concept to design in Figma', 'Client communication & iteration'],
+    tags: ['Figma', 'UI/UX', 'Client work'],
   },
   {
-    dates: '[2021 — 2023]',
+    dates: '2026',
     color: '#DCD3C3',
-    role: '[UI/UX Designer]',
-    company: '[Freelance / Company]',
-    type: '[Freelance · Remote]',
-    did,
-    tags: ['UX research', 'Prototyping', 'Branding'],
-    projectSlug: 'product-design/design-02',
+    role: 'UI/UX Designer',
+    company: 'ROWIX',
+    type: 'Tbilisi',
+    did: [
+      'User-centered interface design across platforms',
+      'Building clear layouts, flows and a design system',
+      'Translating business needs into intuitive user flows',
+    ],
+    tags: ['UI/UX', 'User flows', 'Design system'],
+  },
+  {
+    dates: '2025 — 2026',
+    color: '#F2B3C3',
+    role: 'Website Optimization Specialist',
+    company: 'Dressup Group',
+    type: 'Tbilisi',
+    did: [
+      'Site operations & design management via PrestaShop',
+      'Design research and analysis',
+      'Landing page layout and grid planning',
+    ],
+    tags: ['PrestaShop', 'Research', 'Landing pages'],
+  },
+  {
+    dates: '2024 — 2025',
+    color: '#C3D0DC',
+    role: 'IT Specialist',
+    company: 'Ministry of Foreign Affairs of Georgia',
+    type: 'Tbilisi',
+    did: [
+      'Operating systems / MS Windows / Active Directory',
+      'Helpdesk support & user call handling',
+      'Software & hardware installation and configuration',
+    ],
+    tags: ['Windows', 'Active Directory', 'Helpdesk'],
   },
 ];
 
-export type SkillGroup = 'DESIGN' | 'FRONTEND' | 'iOS' | 'TOOLBOX';
+export type SkillGroup = 'DESIGN' | 'WEB' | 'iOS' | 'AI' | 'IT';
 
 export interface Skill {
   n: number;
@@ -74,7 +99,8 @@ export interface Skill {
   group: SkillGroup;
   tags: string[];
   description: string;
-  years: string;
+  /** Where it was used or learned. */
+  usedAt?: string;
 }
 
 /** How a book looks on the shelf. Widths/offsets are % of the shelf. */
@@ -106,50 +132,63 @@ const book = (
   group: SkillGroup,
   tags: string[],
   look: SpineLook,
+  description: string,
+  usedAt?: string,
 ): Skill & { look: SpineLook } => ({
   n,
   title,
   group,
   tags,
   look,
-  description: `[How you use ${title} — what you build with it, and a project where it mattered.]`,
-  years: '[X years · used in Project 01, 03]',
+  description,
+  usedAt,
 });
 
 export type ShelfItem = (Skill & { look: SpineLook }) | Spacer;
 
 export const shelf: ShelfItem[] = [
-  book(1, 'UX Research', 'DESIGN', ['Interviews', 'Usability tests', 'Journey maps'], { bg: P, width: '78%', offset: '6%', capWidth: '0px' }),
+  book(1, 'Figma', 'DESIGN', ['UI design', 'Layouts', 'Design systems'], { bg: P, width: '78%', offset: '6%', capWidth: '0px' },
+    'Where my interfaces start: client projects taken from concept to finished design.',
+    'used for client work on Upwork'),
   { spacer: true, width: '86%', offset: '2%', bandAt: '72%' },
-  book(2, 'UI & Visual Design', 'DESIGN', ['Figma', 'Typography', 'Layout'], { bg: C, width: '82%', offset: '3%', capWidth: '24px', capColor: P }),
-  book(3, 'Design Systems', 'DESIGN', ['Tokens', 'Components', 'Docs'], { bg: B, width: '90%', offset: '0%', capWidth: '70px', capColor: C }),
-  book(4, 'Prototyping & Motion', 'DESIGN', ['Figma prototypes', 'Micro-interactions'], { bg: P, width: '74%', offset: '10%', capWidth: '18px', capColor: K }),
+  book(2, 'UX Research', 'DESIGN', ['Research', 'Analysis', 'User flows'], { bg: C, width: '82%', offset: '3%', capWidth: '24px', capColor: P },
+    'Design research and analysis first, then turning business needs into intuitive user flows.',
+    'used at Dressup Group, ROWIX'),
+  book(3, 'Wireframing & Prototyping', 'DESIGN', ['Wireframes', 'Prototypes', 'Grids'], { bg: B, width: '90%', offset: '0%', capWidth: '70px', capColor: C },
+    'Flows, grids and landing page layouts, worked out before the final design.',
+    'used at Dressup Group, ROWIX'),
+  book(4, 'HTML, CSS, JS & React', 'WEB', ['React.JS', 'JavaScript', 'HTML & CSS'], { bg: P, width: '86%', offset: '4%', capWidth: '18px', capColor: K },
+    'Turning designs into responsive, pixel-accurate UI, then improving performance, usability and consistency.',
+    'used at The Design Mall'),
   { spacer: true, width: '76%', offset: '8%', bandAt: '80%' },
-  book(5, 'React + TypeScript', 'FRONTEND', ['React', 'TypeScript', 'Vite'], { bg: C, width: '86%', offset: '2%', capWidth: '0px' }),
-  book(6, 'Web Animation', 'FRONTEND', ['Motion', 'GSAP', 'CSS'], { bg: B, width: '72%', offset: '12%', capWidth: '24px', capColor: P }),
-  book(7, 'Swift & SwiftUI', 'iOS', ['SwiftUI', 'UIKit', 'App Store'], { bg: P, width: '84%', offset: '4%', capWidth: '70px', capColor: B }),
-  book(8, 'Selected Tools', 'TOOLBOX', ['Figma', 'Xcode', 'Git', 'Notion'], { bg: C, width: '96%', offset: '0%', capWidth: '0px' }),
+  book(5, 'Swift', 'iOS', ['SwiftUI', 'UIKit'], { bg: C, width: '74%', offset: '10%', capWidth: '0px' },
+    'Native iOS interfaces in Swift, with both UIKit and SwiftUI.',
+    'learned at TBC x USAID IT Academy'),
+  book(6, 'Claude & Claude Code', 'AI', ['Claude', 'Claude Code'], { bg: B, width: '84%', offset: '2%', capWidth: '24px', capColor: P },
+    'The AI tools I work with, in design and in code.'),
+  book(7, 'System Admin (Azure)', 'IT', ['Azure', 'Active Directory', 'Windows'], { bg: P, width: '88%', offset: '4%', capWidth: '70px', capColor: B },
+    'Operating systems, Active Directory, helpdesk support, software and hardware setup.',
+    'used at the Ministry of Foreign Affairs of Georgia'),
+  book(8, 'Microsoft Office', 'IT', ['Word', 'Excel', 'PowerPoint'], { bg: C, width: '96%', offset: '0%', capWidth: '0px' },
+    'Everyday documents, spreadsheets and presentations.'),
 ];
 
 export const education = {
-  degree: '[Degree / program]',
-  school: '[University] · [years]',
-  courses: ['[Course] — [provider], [year]', '[Course] — [provider], [year]'],
+  degree: 'Bachelor of Information Technology',
+  school: 'Caucasus University · 2020 — 2024',
+  courses: [
+    'UX/UI — SkillWill Academy, 2024',
+    'UI/UX — Academy of Digital Industries, 2024',
+    'iOS development — TBC x USAID IT Academy, 2024',
+  ],
 };
 
-export const languages = {
-  rows: [
-    ['Georgian', 'Native'],
-    ['English', '[level]'],
-    ['[Language]', '[level]'],
-  ] as [string, string][],
-  learning: 'currently learning: [something new]',
-};
-
-export const recognition = [
-  '[Award / hackathon / feature]',
-  '[Open-source or App Store side project]',
-  '[Talk, article or community role]',
+export const languages: [string, string][] = [
+  ['Georgian', 'Native'],
+  ['English', 'B2+'],
+  ['Russian', 'B2+'],
 ];
+
+export const softSkills = ['Logical thinking', 'Detail oriented', 'Multi-tasking'];
 
 export const cvCta = 'Like what’s in the file?';

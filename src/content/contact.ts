@@ -4,7 +4,7 @@ export const contactHero = {
   intro: "ok, you've opened every folder —",
   titleBefore: "let's make",
   titleAccent: 'something.',
-  stamp: ['AVAILABLE', 'FROM', '[DATE]'],
+  stamp: ['OPEN', 'TO', 'WORK'],
   facts: ['Tbilisi, Georgia · GMT+4', 'Replies within [2 days]', 'Remote / on-site [?]'],
 };
 
@@ -26,12 +26,10 @@ export interface ContactTab {
 }
 
 export const contactTabs: ContactTab[] = [
-  { kind: 'EMAIL', value: '[you@email.com]', action: 'copy', toast: ['Email copied', "it's in your pocket now"] },
-  { kind: 'PHONE', value: '[+995 5XX XX XX XX]', action: 'copy', toast: ['Number copied', 'call me maybe?'] },
-  { kind: 'TELEGRAM', value: '@[you]', action: 'open', href: 'https://t.me/[you]', toast: ['Opening Telegram…', 'say hi there'] },
-  { kind: 'LINKEDIN', value: '/in/[you]', action: 'open', href: 'https://www.linkedin.com/in/[you]', toast: ['Opening LinkedIn…', "let's connect"] },
-  { kind: 'GITHUB', value: '@[you]', action: 'open', href: 'https://github.com/[you]', toast: ['Opening GitHub…', 'peek at the code'] },
-  { kind: 'BEHANCE', value: '/[you]', action: 'open', href: 'https://www.behance.net/[you]', toast: ['Opening Behance…', 'more work inside'] },
+  { kind: 'EMAIL', value: 'ninibardavelidze@gmail.com', action: 'copy', toast: ['Email copied', "it's in your pocket now"] },
+  { kind: 'PHONE', value: '+995 514 70 77 88', action: 'copy', toast: ['Number copied', 'call me maybe?'] },
+  { kind: 'LINKEDIN', value: '/in/ninibardavelidze', action: 'open', href: 'https://www.linkedin.com/in/ninibardavelidze/', toast: ['Opening LinkedIn…', "let's connect"] },
+  { kind: 'GITHUB', value: '@Ninibardv', action: 'open', href: 'https://github.com/Ninibardv', toast: ['Opening GitHub…', 'peek at the code'] },
 ];
 
 export interface Topic {

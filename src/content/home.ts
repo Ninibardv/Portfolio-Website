@@ -74,15 +74,15 @@ export const about = {
   tabAt: '18%',
   headline: 'the little kid who drew interfaces',
   headlineAccent: 'grew up to build them.',
-  story: "[Your short story — where you started, what you love making, what you're looking for next.]",
+  story: 'UI/UX designer and frontend developer with an IT background. I design user-centered interfaces in Figma and build them for the web, with iOS experience in Swift.',
   file: {
     number: 'FILE NO. 001',
     kind: 'CV',
     rows: [
-      ['EXPERIENCE', '[years]'],
+      ['EXPERIENCE', '2024 — NOW'],
       ['TOOLS', 'Figma, React, TS, SwiftUI'],
-      ['EDUCATION', '[school]'],
-      ['LANGUAGES', 'KA · EN · [—]'],
+      ['EDUCATION', 'Caucasus University'],
+      ['LANGUAGES', 'KA · EN · RU'],
     ] as [string, string][],
   },
 };
@@ -103,8 +103,8 @@ export const teaser = {
 
 export const footerLinks = [
   { label: 'Contact', href: '/contact' },
-  { label: 'GitHub', href: '[https://github.com/you]' },
-  { label: 'LinkedIn', href: '[https://linkedin.com/in/you]' },
+  { label: 'GitHub', href: 'https://github.com/Ninibardv' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ninibardavelidze/' },
 ];
 
 /** "How I work" — one card drawn at four fidelities. */

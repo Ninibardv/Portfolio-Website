@@ -30,7 +30,7 @@ export default function BookDetail({ skill }: { skill: Skill }) {
               <span key={t} className={s.detailTag}>{t}</span>
             ))}
           </div>
-          <span className={s.years}>{skill.years}</span>
+          {skill.usedAt && <span className={s.usedAt}>{skill.usedAt}</span>}
         </motion.div>
       </AnimatePresence>
     </motion.div>
