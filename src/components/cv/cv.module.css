@@ -449,7 +449,9 @@
   }
   .photoCol { zoom: .8; }
 
-  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
+  /* Languages and soft skills stack beside it. */
+  .education { grid-row: span 2; }
 }
 
 @media (max-width: 899px) {
@@ -472,7 +474,8 @@
   .jobCard { padding: 22px 20px; gap: 20px; }
   .related { margin-left: 0; }
 
-  .extras { grid-template-columns: 1fr; }
+  .extras { grid-template-columns: 1fr; grid-template-rows: none; }
+  .education { grid-row: auto; }
   .card { padding: 24px 22px; }
   .languages { rotate: -1deg; }
 }
