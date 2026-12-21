@@ -65,9 +65,7 @@ export default function CV() {
         <motion.div className={`${s.card} ${s.fluent}`} variants={revealUp}>
           <Tape className={s.fluentTape} />
           <span className={s.fluentKicker}>{alsoFluent.kicker}</span>
-          <span className={s.fluentText}>
-            {alsoFluent.text} <em>{alsoFluent.accent}</em>
-          </span>
+          <span className={s.fluentText}>{alsoFluent.text}</span>
         </motion.div>
 
         <motion.div className={`${s.card} ${s.softSkills}`} variants={revealUp}>

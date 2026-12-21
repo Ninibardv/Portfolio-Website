@@ -415,23 +415,19 @@
   background: rgba(251,247,241,.8);
 }
 
-.fluentKicker {
+/* One hand all through, like a real note. */
+.fluentKicker,
+.fluentText {
   font-family: var(--f-hand);
-  font-size: 28px;
   line-height: 1;
 }
 
-.fluentText {
-  font-family: var(--f-display);
-  font-size: 34px;
-  line-height: 1.05;
-  letter-spacing: -.01em;
-}
+.fluentKicker { font-size: 28px; }
 
-.fluentText em {
-  font-family: var(--f-serif);
-  font-size: 1.15em;
-  white-space: nowrap;
+.fluentText {
+  font-weight: 700;
+  font-size: 50px;
+  line-height: .95;
 }
 
 /* Languages with the note under them, between the two tall cards. */
