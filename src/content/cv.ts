@@ -33,7 +33,7 @@ export const jobs: Job[] = [
     color: '#F2B3C3',
     role: 'Frontend Developer',
     company: 'The Design Mall',
-    type: 'Tbilisi',
+    type: 'Tbilisi, Georgia',
     did: [
       'Developing and maintaining the company website',
       'Turning designs into responsive, pixel-accurate UI',
@@ -46,7 +46,7 @@ export const jobs: Job[] = [
     color: '#C3D0DC',
     role: 'UI/UX Designer',
     company: 'Upwork',
-    type: 'Freelance · Tbilisi',
+    type: 'Freelance · Tbilisi, Georgia',
     did: ['Client-based UI/UX projects, concept to design in Figma', 'Client communication & iteration'],
     tags: ['Figma', 'UI/UX', 'Client work'],
   },
@@ -55,7 +55,7 @@ export const jobs: Job[] = [
     color: '#DCD3C3',
     role: 'UI/UX Designer',
     company: 'ROWIX',
-    type: 'Tbilisi',
+    type: 'Tbilisi, Georgia',
     did: [
       'User-centered interface design across platforms',
       'Building clear layouts, flows and a design system',
@@ -68,7 +68,7 @@ export const jobs: Job[] = [
     color: '#F2B3C3',
     role: 'Website Optimization Specialist',
     company: 'Dressup Group',
-    type: 'Tbilisi',
+    type: 'Tbilisi, Georgia',
     did: [
       'Site operations & design management via PrestaShop',
       'Design research and analysis',
@@ -81,7 +81,7 @@ export const jobs: Job[] = [
     color: '#C3D0DC',
     role: 'IT Specialist',
     company: 'Ministry of Foreign Affairs of Georgia',
-    type: 'Tbilisi',
+    type: 'Tbilisi, Georgia',
     did: [
       'Operating systems / MS Windows / Active Directory',
       'Helpdesk support & user call handling',
@@ -175,11 +175,12 @@ export const shelf: ShelfItem[] = [
 
 export const education = {
   degree: 'Bachelor of Information Technology',
-  school: 'Caucasus University · 2020 — 2024',
+  school: 'Caucasus University',
+  years: '2020 — 2024',
   courses: [
-    'UX/UI — SkillWill Academy, 2024',
-    'UI/UX — Academy of Digital Industries, 2024',
-    'iOS development — TBC x USAID IT Academy, 2024',
+    { title: 'UX/UI course', school: 'SkillWill Academy', year: '2024' },
+    { title: 'UI/UX course', school: 'Academy of Digital Industries', year: '2024' },
+    { title: 'iOS development course', school: 'TBC x USAID IT Academy', year: '2024' },
   ],
 };
 

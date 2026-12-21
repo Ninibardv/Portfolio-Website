@@ -287,6 +287,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
+  /* Each card as tall as its own text; education is much longer than the rest. */
+  align-items: start;
   padding-top: 110px;
 }
 
@@ -334,8 +336,32 @@
 }
 
 .coursesList {
-  font-size: 15px;
-  line-height: 1.6;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Academy and year on one line, the course under them. */
+.coursesList li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: baseline;
+}
+
+.courseName {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.eduYear {
+  font-family: var(--f-mono);
+  font-size: 12px;
   color: var(--ink-soft);
 }
 

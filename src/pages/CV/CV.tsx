@@ -32,17 +32,19 @@ export default function CV() {
           <div className={s.pair}>
             <h3 className={s.degree}>{education.degree}</h3>
             <span className={s.school}>{education.school}</span>
+            <span className={s.eduYear}>{education.years}</span>
           </div>
           <div className={`${s.pair} ${s.courses}`}>
             <h3 className={s.coursesTitle}>Courses &amp; certificates</h3>
-            <span className={s.coursesList}>
-              {education.courses.map((c, i) => (
-                <span key={c + i}>
-                  {c}
-                  <br />
-                </span>
+            <ul className={s.coursesList}>
+              {education.courses.map((c) => (
+                <li key={c.school}>
+                  <span className={s.school}>{c.school}</span>
+                  <span className={s.eduYear}>{c.year}</span>
+                  <span className={s.courseName}>{c.title}</span>
+                </li>
               ))}
-            </span>
+            </ul>
           </div>
         </motion.div>
 
