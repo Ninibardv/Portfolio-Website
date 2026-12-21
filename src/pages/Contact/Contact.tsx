@@ -6,8 +6,9 @@ import PageMeta from '../../components/layout/PageMeta';
 import PageShell from '../../components/layout/PageShell';
 import TearOffFlyer from '../../components/contact/TearOffFlyer';
 import Letter from '../../components/contact/Letter';
+import Postage from '../../components/contact/Postage';
 import { RevealWords } from '../../components/motion/RevealWords';
-import { revealStagger, revealUp, stampIn } from '../../motion/reveal';
+import { revealStagger, revealUp } from '../../motion/reveal';
 import s from '../../components/contact/contact.module.css';
 
 export default function Contact() {
@@ -27,18 +28,7 @@ export default function Contact() {
             <RevealWords text={contactHero.titleAccent} em />
           </motion.h1>
         </div>
-        <motion.div className={s.heroMeta} variants={revealStagger(0.2, 0.3)}>
-          <motion.div className={s.stamp} variants={stampIn}>
-            {contactHero.stamp.map((l) => (
-              <span key={l}>{l}</span>
-            ))}
-          </motion.div>
-          <motion.div className={s.facts} variants={revealUp}>
-            {contactHero.facts.map((f) => (
-              <span key={f}>{f}</span>
-            ))}
-          </motion.div>
-        </motion.div>
+        <Postage />
       </motion.section>
 
       <div className={s.columns}>

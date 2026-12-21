@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { STAR } from './star';
 import styles from './paper.module.css';
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
@@ -146,8 +147,6 @@ export function PaperLabel({
 export function Pushpin({ className, style }: { className?: string; style?: CSSProperties }) {
   return <span aria-hidden="true" className={cx(styles.pushpin, className)} style={style} />;
 }
-
-const STAR = 'M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z';
 
 /** Four-point star sticker. */
 export function StarSticker({

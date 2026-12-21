@@ -1,11 +1,20 @@
-// Contact page copy. [BRACKETED] text is placeholder copy to be replaced.
+// Contact page copy.
 
 export const contactHero = {
   intro: "ok, you've opened every folder —",
   titleBefore: "let's make",
   titleAccent: 'something.',
-  stamp: ['OPEN', 'TO', 'WORK'],
-  facts: ['Tbilisi, Georgia · GMT+4', 'Replies within [2 days]', 'Remote / on-site [?]'],
+};
+
+/** Hero postage stamp and its postmark, which shows the current time in `timeZone`. */
+export const postage = {
+  country: 'GEORGIA',
+  lines: ['Open to', 'work'],
+  ringTop: 'TBILISI · GEORGIA',
+  ringBottom: 'MY TIME NOW',
+  zone: 'GMT+4',
+  timeZone: 'Asia/Tbilisi',
+  spoken: 'Open to work. Based in Tbilisi, Georgia, GMT+4.',
 };
 
 export const flyer = {

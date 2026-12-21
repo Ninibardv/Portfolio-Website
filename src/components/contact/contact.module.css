@@ -50,37 +50,66 @@
   color: var(--pink-deep);
 }
 
-.heroMeta {
-  display: flex;
-  gap: 22px;
-  align-items: center;
+.postage {
+  position: relative;
+  flex: none;
+  width: 280px;
+  height: 214px;
 }
 
-.stamp {
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  border: 3px dashed var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  rotate: -10deg; /* standalone, so the stamp-in scale composes with it */
+.postageStamp {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 169px;
+  height: 208px;
+  rotate: 4deg; /* standalone, so the entrance transforms compose with it */
+  overflow: visible;
+  filter: drop-shadow(0 10px 10px rgba(40,25,15,.28));
+}
+
+.postageMono {
   font-family: var(--f-mono);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11px;
+  letter-spacing: .1em;
+  fill: var(--ink);
 }
 
-.facts {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-family: var(--f-mono);
-  font-size: 13px;
-  line-height: 1.6;
+.postageTitle {
+  font-family: var(--f-display);
+  font-size: 23px;
+  letter-spacing: -.01em;
+  fill: var(--ink);
+  text-anchor: end;
 }
+
+/* Rubber-stamped over the stamp's edge. */
+.postmark {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  width: 140px;
+  height: 140px;
+  rotate: -12deg;
+  color: var(--ink);
+  opacity: .9;
+  mix-blend-mode: multiply;
+  overflow: visible;
+}
+
+.postmarkRing,
+.postmarkTime,
+.postmarkZone {
+  fill: currentColor;
+  text-anchor: middle;
+  font-family: var(--f-mono);
+  font-weight: 700;
+}
+
+.postmarkRing { font-size: 11px; letter-spacing: .1em; }
+.postmarkTime { font-size: 25px; letter-spacing: -.03em; }
+.postmarkZone { font-size: 11px; }
 
 /* ---------- Two columns ---------- */
 .columns {
