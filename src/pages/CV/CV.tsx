@@ -1,11 +1,12 @@
 import { Link } from 'react-router';
-import { cvCta, education, languages, softSkills } from '../../content/cv';
+import { alsoFluent, cvCta, education, languages, softSkills } from '../../content/cv';
 import { site } from '../../content/site';
 import PageMeta from '../../components/layout/PageMeta';
 import PageShell from '../../components/layout/PageShell';
 import FileHeader from '../../components/cv/FileHeader';
 import ExperienceTimeline from '../../components/cv/ExperienceTimeline';
 import Bookshelf from '../../components/cv/Bookshelf/Shelf';
+import { Tape } from '../../components/paper';
 import { STAR } from '../../components/paper/star';
 import Reveal from '../../components/motion/Reveal';
 import { revealStagger, revealUp } from '../../motion/reveal';
@@ -59,6 +60,14 @@ export default function CV() {
               </div>
             ))}
           </dl>
+        </motion.div>
+
+        <motion.div className={`${s.card} ${s.fluent}`} variants={revealUp}>
+          <Tape className={s.fluentTape} />
+          <span className={s.fluentKicker}>{alsoFluent.kicker}</span>
+          <span className={s.fluentText}>
+            {alsoFluent.text} <em>{alsoFluent.accent}</em>
+          </span>
         </motion.div>
 
         <motion.div className={`${s.card} ${s.softSkills}`} variants={revealUp}>

@@ -197,6 +197,9 @@ export const languages: [string, string][] = [
   ['Russian', 'B2+'],
 ];
 
+/** Handwritten note under the languages. */
+export const alsoFluent = { kicker: 'also fluent in —', text: 'Figma, React', accent: '& Swift.' };
+
 export const softSkills = [
   'Logical thinking',
   'Detail oriented',

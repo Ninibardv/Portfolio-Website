@@ -286,6 +286,7 @@
 .extras {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
   gap: 28px;
   /* Each card as tall as its own text; education is much longer than the rest. */
   align-items: start;
@@ -397,6 +398,48 @@
 
 .langRows dd { margin: 0; }
 
+.fluent {
+  position: relative;
+  gap: 4px;
+  background: var(--pink);
+  rotate: 2deg;
+  box-shadow: 0 14px 26px -20px rgba(0,0,0,.4);
+}
+
+.fluent .fluentTape {
+  top: -10px;
+  left: 50%;
+  width: 72px;
+  height: 20px;
+  margin-left: -36px;
+  background: rgba(251,247,241,.8);
+}
+
+.fluentKicker {
+  font-family: var(--f-hand);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.fluentText {
+  font-family: var(--f-display);
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+
+.fluentText em {
+  font-family: var(--f-serif);
+  font-size: 1.15em;
+  white-space: nowrap;
+}
+
+/* Languages with the note under them, between the two tall cards. */
+.education, .softSkills { grid-row: 1 / span 2; }
+.education { grid-column: 1; }
+.languages, .fluent { grid-column: 2; }
+.softSkills { grid-column: 3; }
+
 .softSkills {
   gap: 14px;
   border-radius: 20px;
@@ -468,9 +511,10 @@
   }
   .photoCol { zoom: .8; }
 
-  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
-  /* Languages and soft skills stack beside it. */
-  .education { grid-row: span 2; }
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+  /* Education with the note under it; languages and soft skills beside. */
+  .fluent { grid-area: 3 / 1; }
+  .softSkills { grid-area: 2 / 2 / span 2; }
 }
 
 @media (max-width: 899px) {
@@ -494,7 +538,7 @@
   .related { margin-left: 0; }
 
   .extras { grid-template-columns: 1fr; grid-template-rows: none; }
-  .education { grid-row: auto; }
+  .education, .languages, .fluent, .softSkills { grid-area: auto; }
   .card { padding: 24px 22px; }
   .languages { rotate: -1deg; }
 }
