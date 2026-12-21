@@ -57,7 +57,7 @@ export function HeroShot({ p }: { p: Project }) {
   return (
     <div className={s.hero}>
       <div className={s.heroImg}>
-        <Shot src={p.cover} alt={`${p.title} — final UI`} label="[ hero shot — final UI on device ]" />
+        <Shot src={p.cover} alt={`${p.title} - final UI`} label="[ hero shot - final UI on device ]" />
       </div>
       <div aria-hidden="true" className={s.heroTape} />
       <p className={s.heroNote}>{p.problemOneLiner}</p>
@@ -69,7 +69,7 @@ export function Overview({ p }: { p: Project }) {
   return (
     <section className={s.overview}>
       <div className={`${s.overviewText} ${s.stack16}`}>
-        <span className={s.lbl}>01 — Overview</span>
+        <span className={s.lbl}>01 - Overview</span>
         <H2 before="The" accent="context" />
         <p className={s.body}>{p.overview}</p>
       </div>
@@ -89,7 +89,7 @@ export function Overview({ p }: { p: Project }) {
 export function ProblemGoals({ p }: { p: Project }) {
   return (
     <section className={s.stack28}>
-      <span className={s.lbl}>02 — Problem &amp; goals</span>
+      <span className={s.lbl}>02 - Problem &amp; goals</span>
       <H2 before="What we set out" accent="to fix" />
       <p className={s.body} style={{ maxWidth: 760 }}>{p.problem}</p>
       <div className={s.goals}>
@@ -109,7 +109,7 @@ const insightTilt = [-1.5, 1, -0.5];
 export function Research({ p }: { p: Project }) {
   return (
     <section className={s.stack28}>
-      <span className={s.lbl}>03 — Research</span>
+      <span className={s.lbl}>03 - Research</span>
       <div className={s.researchHead}>
         <H2 before="What I" accent="learned" after=" from users" />
         <ul className={s.chips}>
@@ -137,7 +137,7 @@ export function Process({ p }: { p: Project }) {
   const tilt = useMediaQuery(BELOW_SM) ? 0.6 : 1;
   return (
     <section className={s.stack28} style={{ gap: 32 }}>
-      <span className={s.lbl}>04 — Process</span>
+      <span className={s.lbl}>04 - Process</span>
       <H2 before="How it" accent="came together" />
       <div className={s.steps}>
         {p.process.map((step, i) => (
@@ -167,7 +167,7 @@ export function Solution({ p }: { p: Project }) {
   return (
     <section className={s.screens}>
       <div className={s.stack16}>
-        <span className={s.lbl}>05 — Solution</span>
+        <span className={s.lbl}>05 - Solution</span>
         <H2 before="Key screens & the" accent="why" after=" behind them" />
       </div>
       {p.screens.map((k, i) => (
@@ -193,7 +193,7 @@ export function DesignSystem({ p }: { p: Project }) {
   return (
     <section className={s.system}>
       <div className={`${s.systemText} ${s.stack16}`}>
-        <span className={s.lbl}>06 — Design system</span>
+        <span className={s.lbl}>06 - Design system</span>
         <H2 before="Small" accent="system" after=", big consistency" />
         <p className={s.body}>{p.designSystem.intro}</p>
       </div>
@@ -218,7 +218,7 @@ export function DesignSystem({ p }: { p: Project }) {
 export function Results({ p }: { p: Project }) {
   return (
     <section className={s.stack28}>
-      <span className={s.lbl}>07 — Results</span>
+      <span className={s.lbl}>07 - Results</span>
       <H2 before="What" accent="changed" />
       <div className={s.results}>
         {p.results.map((m, i) => (
@@ -236,7 +236,7 @@ export function Reflection({ p }: { p: Project }) {
   return (
     <section className={s.reflection}>
       <div className={s.reflectionHead}>
-        <span className={s.lbl}>08 — Reflection</span>
+        <span className={s.lbl}>08 - Reflection</span>
         <H2 before="What I'd do" accent="differently" />
       </div>
       <p className={s.reflectionNote}>{p.reflection}</p>

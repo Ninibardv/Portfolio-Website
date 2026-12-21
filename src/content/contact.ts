@@ -1,7 +1,7 @@
 // Contact page copy.
 
 export const contactHero = {
-  intro: "ok, you've opened every folder —",
+  intro: "ok, you've opened every folder -",
   titleBefore: "let's make",
   titleAccent: 'something.',
 };
@@ -22,7 +22,7 @@ export const flyer = {
   titleBefore: 'designer',
   titleAmp: '&',
   titleAfter: 'developer',
-  body: 'Apps, websites and design systems — designed and built by one person. Take my number with you.',
+  body: 'Apps, websites and design systems - designed and built by one person. Take my number with you.',
 };
 
 export interface ContactTab {
@@ -51,7 +51,7 @@ export const topics: Topic[] = [
   { label: 'Freelance project', prompt: "What's the project, the timeline and the budget range?" },
   { label: 'iOS app', prompt: 'What should the app do, and who is it for?' },
   { label: 'Website', prompt: "What's the site for, and do you have a brand already?" },
-  { label: 'Collab', prompt: 'What are you making — and where do I come in?' },
+  { label: 'Collab', prompt: 'What are you making - and where do I come in?' },
   { label: 'Just hi', prompt: 'Hi! …' },
 ];
 
@@ -62,7 +62,7 @@ export const letter = {
   namePlaceholder: 'Nino from Studio X',
   emailPlaceholder: 'nino@studio.com',
   sentTitle: "Letter's in the mail.",
-  sentNote: "thanks — I'll write back soon.",
+  sentNote: "thanks - I'll write back soon.",
 };
 
 /**

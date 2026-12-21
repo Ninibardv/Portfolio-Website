@@ -103,7 +103,7 @@ export default function Badge() {
           <motion.div
             className={styles.grab}
             role="img"
-            aria-label={`ID badge — ${site.name}, ${badge.title.toLowerCase()} ${badge.accent}`}
+            aria-label={`ID badge - ${site.name}, ${badge.title.toLowerCase()} ${badge.accent}`}
             onPanStart={reduce ? undefined : () => setHeld(true)}
             onPan={reduce ? undefined : onPan}
             onPanEnd={reduce ? undefined : release}

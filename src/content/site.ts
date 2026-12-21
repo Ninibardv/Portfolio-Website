@@ -10,12 +10,12 @@ export const site = {
 };
 
 export const hero = {
-  intro: "hi. since you're new here — let me be your tour guide ↓",
+  intro: "hi. since you're new here - let me be your tour guide ↓",
   titleBefore: 'I design it,',
   titleAccent: 'then',
   titleAfter: 'I ship it.',
   body:
-    'Product designer who also writes the code. I take ideas from first sketch in Figma to a working React site or a native iOS app — and I sweat the transitions in between.',
+    'Product designer who also writes the code. I take ideas from first sketch in Figma to a working React site or a native iOS app - and I sweat the transitions in between.',
   primaryCta: 'Open my folders',
   secondaryCta: 'Download CV (PDF)',
 };

@@ -21,8 +21,8 @@ function Heart() {
 /** Fallback when no Formspree ID is set: hand the letter to the visitor's mail app. */
 function mailto(topic: string, name: string, email: string, message: string) {
   const to = contactTabs.find((t) => t.kind === 'EMAIL')?.value ?? '';
-  const subject = encodeURIComponent(`RE: ${topic} — from ${name}`);
-  const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+  const subject = encodeURIComponent(`RE: ${topic} - from ${name}`);
+  const body = encodeURIComponent(`${message}\n\n- ${name} (${email})`);
   window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 }
 
@@ -174,7 +174,7 @@ export default function Letter() {
 
             {status === 'error' && (
               <p role="alert" className={s.error}>
-                The post office is closed — try again, or take the email tab on the left.
+                The post office is closed - try again, or take the email tab on the left.
               </p>
             )}
           </motion.div>

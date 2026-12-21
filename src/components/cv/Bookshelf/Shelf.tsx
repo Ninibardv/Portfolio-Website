@@ -58,7 +58,7 @@ export default function Bookshelf() {
         whileInView="shown"
         viewport={{ once: true, amount: 0.5 }}
       >
-        <div className={s.tab}>02 — SKILLS</div>
+        <div className={s.tab}>02 - SKILLS</div>
       </motion.div>
       <motion.section
         className={s.panel}

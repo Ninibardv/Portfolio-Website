@@ -2,7 +2,7 @@
 // Never ship invented metrics.
 
 export const cvHeader = {
-  tab: '04 — CV · FILE NO. 001',
+  tab: '04 - CV · FILE NO. 001',
   kicker: 'Personnel file',
   nameLines: ['Nini', 'Bardavelidze'],
   roleBefore: 'Product designer',
@@ -31,7 +31,7 @@ export interface Job {
 
 export const jobs: Job[] = [
   {
-    dates: '2026 — NOW',
+    dates: '2026 - NOW',
     color: '#F2B3C3',
     role: 'Frontend Developer',
     company: 'The Design Mall',
@@ -45,7 +45,7 @@ export const jobs: Job[] = [
     tags: ['Frontend', 'Responsive UI', 'Performance'],
   },
   {
-    dates: '2025 — NOW',
+    dates: '2025 - NOW',
     color: '#C3D0DC',
     role: 'UI/UX Designer',
     company: 'Upwork',
@@ -69,7 +69,7 @@ export const jobs: Job[] = [
     tags: ['UI/UX', 'User flows', 'Design system'],
   },
   {
-    dates: '2025 — 2026',
+    dates: '2025 - 2026',
     color: '#F2B3C3',
     role: 'Website Optimization Specialist',
     company: 'Dressup Group',
@@ -83,7 +83,7 @@ export const jobs: Job[] = [
     tags: ['PrestaShop', 'Research', 'Landing pages'],
   },
   {
-    dates: '2024 — 2025',
+    dates: '2024 - 2025',
     color: '#C3D0DC',
     role: 'IT Specialist',
     company: 'Ministry of Foreign Affairs of Georgia',
@@ -183,7 +183,7 @@ export const shelf: ShelfItem[] = [
 export const education = {
   degree: 'Bachelor of Information Technology',
   school: 'Caucasus University',
-  years: '2020 — 2024',
+  years: '2020 - 2024',
   courses: [
     { title: 'UX/UI course', school: 'SkillWill Academy', year: '2024' },
     { title: 'UI/UX course', school: 'Academy of Digital Industries', year: '2024' },
@@ -198,7 +198,7 @@ export const languages: [string, string][] = [
 ];
 
 /** Handwritten note under the languages. */
-export const alsoFluent = { kicker: 'also fluent in —', text: 'Figma, React &\u00a0Swift' };
+export const alsoFluent = { kicker: 'also fluent in -', text: 'Figma, React &\u00a0Swift' };
 
 export const softSkills = [
   'Logical thinking',

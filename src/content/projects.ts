@@ -69,7 +69,7 @@ function placeholderCase(): Omit<
     cover: '',
     problemOneLiner: 'the problem in one line: [what was broken, honestly]',
     overview:
-      '[Who the client or company is, who the users are, and what situation the product was in when you joined. 3–4 sentences.]',
+      '[Who the client or company is, who the users are, and what situation the product was in when you joined. 3-4 sentences.]',
     owned: [
       'User research & interviews',
       'UX flows & information architecture',
@@ -78,11 +78,11 @@ function placeholderCase(): Omit<
       'Frontend build (React)',
     ],
     problem:
-      '[The problem statement — what users struggled with and what it cost the business. Use their words if you have them.]',
+      '[The problem statement - what users struggled with and what it cost the business. Use their words if you have them.]',
     goals: [
-      '[Goal — e.g. make sign-up faster]',
-      '[Goal — e.g. reduce support tickets]',
-      '[Goal — e.g. a system the team can scale]',
+      '[Goal - e.g. make sign-up faster]',
+      '[Goal - e.g. reduce support tickets]',
+      '[Goal - e.g. a system the team can scale]',
     ],
     research: {
       methods: ['[8] interviews', 'Competitor audit', 'Analytics'],
@@ -100,29 +100,29 @@ function placeholderCase(): Omit<
     ],
     screens: [
       {
-        title: '[Screen name — e.g. Onboarding]',
+        title: '[Screen name - e.g. Onboarding]',
         image: '',
-        why: '[What this screen does, the decision you made, and the alternative you rejected — with why.]',
+        why: '[What this screen does, the decision you made, and the alternative you rejected - with why.]',
         beforeAfter: '[before → after detail]',
       },
       {
-        title: '[Screen name — e.g. Home]',
+        title: '[Screen name - e.g. Home]',
         image: '',
-        why: '[What this screen does, the decision you made, and the alternative you rejected — with why.]',
+        why: '[What this screen does, the decision you made, and the alternative you rejected - with why.]',
         beforeAfter: '[before → after detail]',
       },
     ],
     designSystem: {
-      intro: '[Tokens, components, and how you handed off to developers — or built it yourself.]',
+      intro: '[Tokens, components, and how you handed off to developers - or built it yourself.]',
       swatches: ['#1E1C1A', '#F2A7C3', '#C3D0DC', '#DCD3C3', '#FBF7F1'],
       type: '[Display font] · [Text font] · [8pt grid]',
     },
     results: [
-      { value: '[+X%]', label: '[metric — e.g. completed onboarding]' },
-      { value: '[−X%]', label: '[metric — e.g. support tickets]' },
+      { value: '[+X%]', label: '[metric - e.g. completed onboarding]' },
+      { value: '[−X%]', label: '[metric - e.g. support tickets]' },
       { value: '[X.X★]', label: '[App Store rating / feedback]' },
     ],
-    reflection: "[An honest lesson — what you'd test earlier, cut, or push harder on next time.]",
+    reflection: "[An honest lesson - what you'd test earlier, cut, or push harder on next time.]",
   };
 }
 

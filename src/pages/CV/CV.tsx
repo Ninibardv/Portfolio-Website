@@ -16,7 +16,7 @@ import { motion } from 'motion/react';
 export default function CV() {
   return (
     <PageShell bottom={100}>
-      <PageMeta title="CV" description="Experience, skills and education — product design, frontend and iOS." />
+      <PageMeta title="CV" description="Experience, skills and education - product design, frontend and iOS." />
       <FileHeader />
       <ExperienceTimeline />
       <Bookshelf />
@@ -30,7 +30,7 @@ export default function CV() {
         viewport={{ once: true, amount: 0.2 }}
       >
         <motion.div className={`${s.card} ${s.education}`} variants={revealUp}>
-          <span className={s.lbl}>03 — Education</span>
+          <span className={s.lbl}>03 - Education</span>
           <div className={s.pair}>
             <h3 className={s.degree}>{education.degree}</h3>
             <span className={s.school}>{education.school}</span>
@@ -51,7 +51,7 @@ export default function CV() {
         </motion.div>
 
         <motion.div className={`${s.card} ${s.languages}`} variants={revealUp}>
-          <span className={s.lbl}>04 — Languages</span>
+          <span className={s.lbl}>04 - Languages</span>
           <dl className={s.langRows}>
             {languages.map(([lang, level]) => (
               <div key={lang}>
@@ -69,7 +69,7 @@ export default function CV() {
         </motion.div>
 
         <motion.div className={`${s.card} ${s.softSkills}`} variants={revealUp}>
-          <span className={s.lbl}>05 — Soft skills</span>
+          <span className={s.lbl}>05 - Soft skills</span>
           <ul className={s.softSkillsList}>
             {softSkills.map((r) => (
               <li key={r}>

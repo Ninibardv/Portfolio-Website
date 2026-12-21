@@ -14,7 +14,7 @@ import s from '../../components/contact/contact.module.css';
 export default function Contact() {
   return (
     <PageShell>
-      <PageMeta title="Contact" description="Take a tab or write me a letter — available for work." />
+      <PageMeta title="Contact" description="Take a tab or write me a letter - available for work." />
       <motion.section className={s.hero} variants={revealStagger(0.12, 0.1)} initial="hidden" animate="shown">
         <div className={s.heroText}>
           <motion.p className={s.intro} variants={revealUp}>{contactHero.intro}</motion.p>

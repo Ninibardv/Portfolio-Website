@@ -18,7 +18,7 @@ export default function ExperienceTimeline() {
         viewport={{ once: true, amount: 0.4 }}
       >
         <div className={s.stack14}>
-          <motion.span className={s.lbl} variants={revealUp}>01 — Experience</motion.span>
+          <motion.span className={s.lbl} variants={revealUp}>01 - Experience</motion.span>
           <motion.h2 className={s.h2} variants={revealStagger(0.08)} aria-label="Where I've worked">
             <RevealWords text="Where I've" /> <RevealWords text="worked" em />
           </motion.h2>

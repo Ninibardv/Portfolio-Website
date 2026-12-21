@@ -40,7 +40,7 @@ function Notebook() {
     <motion.div className={`${s.obj} ${s.notebook}`} variants={placeOnDesk} custom={0}>
       <Pushpin className={s.notebookPin} />
       <div className={s.ruled}>
-        <span className={s.accent}>learning —</span>
+        <span className={s.accent}>learning -</span>
         <ul className={s.list}>
           {rightNow.learning.map((item) => (
             <li key={item}>{item}</li>
@@ -50,7 +50,7 @@ function Notebook() {
       <div aria-hidden="true" className={s.spiral} />
       <div className={s.grid}>
         <span>
-          <span className={s.accent}>building —</span>
+          <span className={s.accent}>building -</span>
           <br />
           {rightNow.building}
         </span>

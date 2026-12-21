@@ -36,7 +36,7 @@ export default function Work() {
 
   return (
     <PageShell>
-      <PageMeta title={`${category.short} projects`} description={`Projects from the ${category.short} folder — ${category.intro}`} />
+      <PageMeta title={`${category.short} projects`} description={`Projects from the ${category.short} folder - ${category.intro}`} />
       <motion.div className={styles.intro} variants={revealStagger(0.12, 0.1)} initial="hidden" animate="shown">
         <div className={styles.introText}>
           <motion.div variants={revealUp}>
@@ -90,10 +90,10 @@ export default function Work() {
         <div className={styles.tabs}>
           {others.map((c) => (
             <Link key={c.slug} to={`/work/${c.slug}`} className={styles.tab} style={{ backgroundColor: c.color }}>
-              {c.number} — {c.label}
+              {c.number} - {c.label}
             </Link>
           ))}
-          <Link to="/cv" className={`${styles.tab} ${styles.tabDark}`}>04 — CV</Link>
+          <Link to="/cv" className={`${styles.tab} ${styles.tabDark}`}>04 - CV</Link>
         </div>
       </nav>
       </Reveal>

@@ -75,7 +75,7 @@ export default function TearTab({
       <span className={s.tabValue}>{tab.value}</span>
       <span className={s.tabKind}>{tab.kind}</span>
       {/* Name = the visible text + what the tap does. */}
-      <span className="visually-hidden"> — {tab.action === 'copy' ? 'copy' : 'open'}</span>
+      <span className="visually-hidden"> - {tab.action === 'copy' ? 'copy' : 'open'}</span>
     </motion.button>
   );
 }

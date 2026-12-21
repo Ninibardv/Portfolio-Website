@@ -27,7 +27,7 @@ export interface WorkFolder {
 export const folders: WorkFolder[] = [
   {
     category: 'product-design',
-    tab: '01 — PRODUCT DESIGN',
+    tab: '01 - PRODUCT DESIGN',
     title: 'UI / UX',
     description: 'Research, flows, design systems and pixel-level interfaces.',
     color: 'var(--beige)',
@@ -41,9 +41,9 @@ export const folders: WorkFolder[] = [
   },
   {
     category: 'frontend',
-    tab: '02 — FRONTEND',
+    tab: '02 - FRONTEND',
     title: 'React & the web',
-    description: 'Interactive sites, motion and component libraries — built from my own designs.',
+    description: 'Interactive sites, motion and component libraries - built from my own designs.',
     color: 'var(--pink-soft)',
     tabAt: '26%',
     peekAt: { right: 48 },
@@ -55,7 +55,7 @@ export const folders: WorkFolder[] = [
   },
   {
     category: 'ios',
-    tab: '03 — iOS',
+    tab: '03 - iOS',
     title: 'Native apps',
     description: 'SwiftUI apps designed and shipped end-to-end. [App names / App Store links]',
     color: 'var(--blue)',
@@ -70,7 +70,7 @@ export const folders: WorkFolder[] = [
 ];
 
 export const about = {
-  tab: '04 — ABOUT & CV',
+  tab: '04 - ABOUT & CV',
   tabAt: '18%',
   headline: 'the little kid who drew interfaces',
   headlineAccent: 'grew up to build them.',
@@ -79,7 +79,7 @@ export const about = {
     number: 'FILE NO. 001',
     kind: 'CV',
     rows: [
-      ['EXPERIENCE', '2024 — NOW'],
+      ['EXPERIENCE', '2024 - NOW'],
       ['TOOLS', 'Figma, React, TS, SwiftUI'],
       ['EDUCATION', 'Caucasus University'],
       ['LANGUAGES', 'KA · EN · RU'],
@@ -112,12 +112,12 @@ export const howIWork = {
   kicker: 'HOW I WORK',
   title: 'From sketch',
   titleAccent: 'to shipped',
-  note: "no hand-off gap — it's all me ✶",
+  note: "no hand-off gap - it's all me ✶",
   steps: [
-    { step: '01 — SKETCH', title: 'Understand', text: 'Talk to people, find the real problem, sketch fast.' },
-    { step: '02 — WIREFRAME', title: 'Structure', text: 'Flows and layout in Figma, tested before any colour.' },
-    { step: '03 — UI', title: 'Design', text: 'Type, colour and motion — one system, every state.' },
-    { step: '04 — CODE', title: 'Build & ship', text: 'The same card in React or SwiftUI — then measure, iterate.' },
+    { step: '01 - SKETCH', title: 'Understand', text: 'Talk to people, find the real problem, sketch fast.' },
+    { step: '02 - WIREFRAME', title: 'Structure', text: 'Flows and layout in Figma, tested before any colour.' },
+    { step: '03 - UI', title: 'Design', text: 'Type, colour and motion - one system, every state.' },
+    { step: '04 - CODE', title: 'Build & ship', text: 'The same card in React or SwiftUI - then measure, iterate.' },
   ],
   /** The sample card shown in the UI and code frames. */
   card: {
@@ -134,7 +134,7 @@ export const rightNow = {
   kicker: 'CURRENTLY ON MY DESK',
   title: 'Right',
   titleAccent: 'now.',
-  text: "What I'm learning, building, reading and playing on repeat — the things that end up in the next folder.",
+  text: "What I'm learning, building, reading and playing on repeat - the things that end up in the next folder.",
   updated: 'UPDATED DECEMBER 2026',
   learning: ['React & TypeScript', 'web animation', 'simple browser games'],
   building: 'a small co-op game',
@@ -144,5 +144,5 @@ export const rightNow = {
     alt: 'A line from East of Eden stitched over a blue watercolour sky',
   },
   playing: { song: 'Dark Necessities', artist: 'Red Hot Chili Peppers', side: 'SIDE A · 33⅓ RPM' },
-  game: { note: 'fav game lately —', title: 'Ghost of Yōtei' },
+  game: { note: 'fav game lately -', title: 'Ghost of Yōtei' },
 };
