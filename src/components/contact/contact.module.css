@@ -691,6 +691,17 @@
 }
 
 @media (max-width: 599px) {
+  /* Postage smaller, tucked to the right under the headline. */
+  .hero { gap: 0; padding: 48px 0 40px; }
+  .postage { zoom: .62; margin: -40px 0 0 auto; }
+}
+
+/* Narrowest phones: the headline takes three lines, so no tuck. */
+@media (max-width: 374px) {
+  .postage { zoom: .56; margin-top: 12px; }
+}
+
+@media (max-width: 599px) {
   .paper { margin: 0 8px; padding: 32px 22px 120px; }
   .reLabel { right: 12px; }
 

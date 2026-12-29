@@ -178,7 +178,8 @@
 
 .dot {
   position: absolute;
-  left: calc(-1 * var(--rail) - 9px);
+  /* 20px box (16 + border) centred on the 2px dashed rail. */
+  left: calc(-1 * var(--rail) - 11px);
   top: 20px;
   width: 16px;
   height: 16px;
@@ -522,8 +523,10 @@
   /* One grid column (not column flex: the name's container query needs a
      definite width when the height is measured). */
   .file { grid-template-columns: minmax(0, 1fr); }
-  .photoCol { order: -1; justify-self: center; zoom: .72; }
+  .photoCol { order: -1; justify-self: center; zoom: .92; margin-bottom: 44px; }
   .photo { rotate: 2deg; }
+  /* Stamp centred under the photo, straddling the polaroid's bottom edge. */
+  .stamp { left: 50%; bottom: -52px; margin-left: -60px; rotate: -10deg; background: var(--ink-2); }
 
   .experience, .extras { padding-top: 72px; }
   .cta { margin-top: 72px; }
