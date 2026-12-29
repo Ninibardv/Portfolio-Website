@@ -142,6 +142,10 @@ export const imageStudio: Project = {
       why: 'In the browser the same tool stacks into one column, so a photo can be prepared on a phone too.',
     },
   ],
+  gallery: [
+    { image: img('image-studio/app-empty'), caption: 'Start - drop, click or paste a photo' },
+    { image: img('image-studio/app-photo'), caption: 'A photo loaded, balanced enhancement' },
+  ],
   goals: [
     'One photo in, a catalog-ready file out',
     'Photos never leave the computer',
