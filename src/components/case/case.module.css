@@ -428,6 +428,10 @@
 }
 
 .galleryItem .browser { flex: none; width: 100%; max-width: none; }
+/* Gallery shots are whole sections: show them at their own ratio, never cropped. */
+.gallery { align-items: start; }
+.galleryItem .browserScreen { aspect-ratio: auto; }
+.galleryItem .browserScreen img { height: auto; }
 .galleryPhones .galleryItem { align-items: center; text-align: center; }
 
 .galleryPhones .phoneSmall {
