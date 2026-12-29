@@ -519,17 +519,21 @@
 }
 
 @media (max-width: 599px) {
+  /* Phones: buttons stacked, each the full width, label centred. */
+  .ctas { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ctas > * { justify-content: center; text-align: center; }
   /* Photo above the name, stamp scaled with it. */
   /* One grid column (not column flex: the name's container query needs a
      definite width when the height is measured). */
   .file { grid-template-columns: minmax(0, 1fr); }
-  .photoCol { order: -1; justify-self: center; zoom: .92; margin-bottom: 44px; }
+  .photoCol { order: -1; justify-self: center; zoom: .92; margin-bottom: 24px; }
   .photo { rotate: 2deg; }
-  /* Stamp centred under the photo, straddling the polaroid's bottom edge. */
-  .stamp { left: 50%; bottom: -52px; margin-left: -60px; rotate: -10deg; background: var(--ink-2); }
+  /* Stamp on the polaroid's bottom-right corner, same overhang both ways. */
+  .stamp { left: auto; right: -30px; bottom: -30px; width: 104px; height: 104px; font-size: 12px; rotate: -12deg; background: var(--ink-2); }
 
   .experience, .extras { padding-top: 72px; }
   .cta { margin-top: 72px; }
+  .cta > .ctas { width: 100%; }
 
   /* Timeline rail at the far left; cards full width. */
   .timeline { --rail: 16px; margin-left: 0; }

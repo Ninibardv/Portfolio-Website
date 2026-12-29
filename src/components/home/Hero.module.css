@@ -96,5 +96,8 @@
 }
 
 @media (max-width: 599px) {
+  /* Phones: buttons stacked, each the full width, label centred. */
+  .ctas { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ctas > * { justify-content: center; text-align: center; }
   .intro { font-size: 28px; }
 }

@@ -312,6 +312,9 @@
 
 /* < 600: tabs all left, 260px bodies, one polaroid + the label, overlap −150px. */
 @media (max-width: 599px) {
+  /* Phones: buttons stacked, each the full width, label centred. */
+  .fileCtas { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .fileCtas > * { justify-content: center; text-align: center; }
   .intro { margin-bottom: 72px; }
   .stack { padding-bottom: 130px; }
   .slot + .slot { margin-top: -150px; }
