@@ -66,7 +66,7 @@ export const designMall: Project = {
       frame: 'browser',
       title: 'Product',
       image: img('designmall/product'),
-      why: 'Brand, name, price, quantity and add to cart sit in one column. Beside them, a zoomable gallery pairs the studio shot with the product in a real room.',
+      why: 'Colours are picked from photo swatches, not a dropdown, and the price follows the choice. Beside them, a zoomable gallery shows the product on its own and in real rooms.',
     },
     {
       frame: 'browser',
@@ -82,7 +82,7 @@ export const designMall: Project = {
     { image: img('designmall/home-partners'), caption: 'Home - partner brands' },
     { image: img('designmall/brands'), caption: 'Brands - all brands' },
     { image: img('designmall/journal-featured'), caption: 'Design Journal - featured articles' },
-    { image: img('designmall/journal-video'), caption: 'Design Journal - video guides' },
+    { image: img('designmall/cart'), caption: 'Cart - colour variants side by side' },
     { image: img('designmall/partnership-ge'), caption: 'Strategic partnership - Georgian version' },
     { frame: 'phone', image: img('designmall/m-home'), caption: 'Home' },
     { frame: 'phone', image: img('designmall/m-catalog'), caption: 'Catalog' },
