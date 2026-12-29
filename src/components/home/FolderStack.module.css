@@ -301,6 +301,12 @@
   color: var(--ink);
 }
 
+/* Tap mode: a folder is always open, so the About folder always sits pushed
+   down by the full push. Extra room keeps it off the next section's rule. */
+@media (hover: none) and (pointer: coarse), (max-width: 899px) {
+  .stack { padding-bottom: 224px; }
+}
+
 /* 600–899: staggered tabs kept, peeks ~80% (HANDOFF §9). */
 @media (max-width: 899px) {
   .intro { margin-bottom: 88px; }
@@ -316,7 +322,7 @@
   .fileCtas { display: grid; grid-template-columns: minmax(0, 1fr); }
   .fileCtas > * { justify-content: center; text-align: center; }
   .intro { margin-bottom: 72px; }
-  .stack { padding-bottom: 130px; }
+  .stack { padding-bottom: 186px; } /* 130 push + 56 room */
   .slot + .slot { margin-top: -150px; }
 
   .tabRow { padding-left: 0; justify-content: flex-start !important; }
