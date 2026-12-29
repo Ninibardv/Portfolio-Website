@@ -6,6 +6,7 @@ import PageMeta from '../../components/layout/PageMeta';
 import PageShell from '../../components/layout/PageShell';
 import { projectTabId } from '../../motion/layoutIds';
 import {
+  Decisions,
   DesignSystem,
   HeroShot,
   Overview,
@@ -20,6 +21,21 @@ import {
 import NotFound from '../NotFound';
 import Reveal from '../../components/motion/Reveal';
 import s from '../../components/case/case.module.css';
+import type { Project } from '../../content/projects';
+import type { ComponentType } from 'react';
+
+/** Numbered sections in page order; `has` leaves out the ones a project has no content for. */
+const SECTIONS: { key: string; C: ComponentType<{ p: Project; n: string }>; has: (p: Project) => boolean }[] = [
+  { key: 'overview', C: Overview, has: () => true },
+  { key: 'problem', C: ProblemGoals, has: () => true },
+  { key: 'research', C: Research, has: (p) => !!p.research },
+  { key: 'process', C: Process, has: (p) => !!p.process?.length },
+  { key: 'solution', C: Solution, has: (p) => !!p.screens?.length },
+  { key: 'decisions', C: Decisions, has: (p) => !!p.decisions?.length },
+  { key: 'system', C: DesignSystem, has: (p) => !!p.designSystem },
+  { key: 'results', C: Results, has: (p) => !!p.results?.length },
+  { key: 'reflection', C: Reflection, has: () => true },
+];
 
 export default function CaseStudy() {
   const { category: catSlug, slug } = useParams();
@@ -53,30 +69,11 @@ export default function CaseStudy() {
         <Reveal amount={0.15}>
           <HeroShot p={project} />
         </Reveal>
-        <Reveal amount={0.15}>
-          <Overview p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <ProblemGoals p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <Research p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <Process p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <Solution p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <DesignSystem p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <Results p={project} />
-        </Reveal>
-        <Reveal amount={0.15}>
-          <Reflection p={project} />
-        </Reveal>
+        {SECTIONS.filter((x) => x.has(project)).map(({ key, C }, i) => (
+          <Reveal key={key} amount={0.15}>
+            <C p={project} n={String(i + 1).padStart(2, '0')} />
+          </Reveal>
+        ))}
       </article>
 
       <Reveal amount={0.3}>

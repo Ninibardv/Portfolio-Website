@@ -1,11 +1,27 @@
 // Projects shown in the work grids and case studies.
-// Everything in [BRACKETS] is placeholder copy — replace it with real content.
+// Real projects live in caseStudies.ts. The UI/UX seeds below are still
+// placeholders: everything in [BRACKETS] is copy to replace.
 // Never ship invented metrics.
 
 import type { Category } from './categories';
+import { bloomBlossom, deskform, imageStudio, portfolioSite } from './caseStudies';
 
 /** Used by the filter pills on the work grid. */
 export type ProjectKind = 'mobile' | 'web' | 'system' | 'concept';
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+/** A screen in "Key screens": phone frame for mobile shots, browser frame for desktop ones. */
+export interface ProjectScreen {
+  title: string;
+  image: string;
+  why: string;
+  beforeAfter?: string;
+  frame?: 'phone' | 'browser';
+}
 
 export interface Project {
   slug: string;
@@ -21,6 +37,8 @@ export interface Project {
   /** Yellow sticky note peeking out of the card. */
   note: string;
   colors: [back: string, front: string];
+  /** Images peeking out of the work-grid card: [photo, phone]. Empty → striped placeholder. */
+  thumbs?: [photo: string, phone: string];
 
   // Case study
   summary: string;
@@ -29,6 +47,8 @@ export interface Project {
   platform: string;
   team: string;
   tools: string[];
+  /** GitHub, live site, App Store… shown under the summary. */
+  links?: ProjectLink[];
   /** Image paths; empty string shows the striped placeholder. */
   cover: string;
   problemOneLiner: string;
@@ -36,11 +56,16 @@ export interface Project {
   owned: string[];
   problem: string;
   goals: string[];
-  research: { methods: string[]; insights: string[] };
-  process: { title: string; image: string }[];
-  screens: { title: string; image: string; why: string; beforeAfter?: string }[];
-  designSystem: { intro: string; swatches: string[]; type: string };
-  results: { value: string; label: string }[];
+  // Optional sections: left out, they are not shown (and the rest renumber).
+  research?: { methods: string[]; insights: string[] };
+  process?: { title: string; image: string }[];
+  screens?: ProjectScreen[];
+  /** Engineering projects: the hard parts and how they were solved. */
+  decisions?: { title: string; text: string }[];
+  designSystem?: { intro: string; swatches: string[]; type: string };
+  results?: { value: string; label: string }[];
+  /** Heading for results, e.g. ['In', 'numbers'] for facts rather than outcomes. */
+  resultsTitle?: [before: string, accent: string];
   reflection: string;
 }
 
@@ -153,15 +178,10 @@ export const projects: Project[] = [
     ['web', 'Website · 2024', 2024, '[sticky note]'],
     ['concept', 'Concept · 2024', 2024, '[sticky note]'],
   ]),
-  ...seed('frontend', 'frontend', [
-    ['web', 'Website · 2026', 2026, '[sticky note]'],
-    ['web', 'Web app · 2025', 2025, '[sticky note]'],
-    ['system', 'Component library · 2025', 2025, '[sticky note]'],
-  ]),
-  ...seed('ios', 'ios', [
-    ['mobile', 'iOS app · 2026', 2026, 'designed + built by me'],
-    ['mobile', 'iOS app · 2025', 2025, '[sticky note]'],
-  ]),
+  imageStudio,
+  deskform,
+  portfolioSite,
+  bloomBlossom,
 ];
 
 export const projectsIn = (category: Category) => projects.filter((p) => p.category === category);

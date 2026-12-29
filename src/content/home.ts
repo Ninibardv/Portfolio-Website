@@ -5,6 +5,8 @@ export type Category = 'product-design' | 'frontend' | 'ios';
 
 export interface PeekPhoto {
   caption: string;
+  /** Image path without extension; omitted → striped placeholder. */
+  src?: string;
   width: number;
   height: number;
   rotate: number;
@@ -48,16 +50,16 @@ export const folders: WorkFolder[] = [
     tabAt: '26%',
     peekAt: { right: 48 },
     photos: [
-      { caption: '[site 01]', width: 150, height: 112, rotate: 5 },
-      { caption: '[site 02]', width: 150, height: 112, rotate: -4 },
+      { caption: 'deskform', src: '/images/projects/checkout/desktop-catalog', width: 150, height: 112, rotate: 5 },
+      { caption: 'this site', src: '/images/projects/portfolio/desktop-home', width: 150, height: 112, rotate: -4 },
     ],
-    label: { lines: ['REACT · MOTION', 'OPEN →'], rotate: 3 },
+    label: { lines: ['3 PROJECTS', 'OPEN →'], rotate: 3 },
   },
   {
     category: 'ios',
     tab: '03 - iOS',
     title: 'Native apps',
-    description: 'SwiftUI apps designed and shipped end-to-end. [App names / App Store links]',
+    description: 'SwiftUI apps designed and built end-to-end - like Bloom Blossom, a flower app with a petal game.',
     color: 'var(--blue)',
     tabAt: 'right',
     peekAt: { left: '46%' },

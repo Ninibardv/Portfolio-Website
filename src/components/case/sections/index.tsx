@@ -1,12 +1,15 @@
 // Case study sections, in page order (HANDOFF.md §4 "Case study").
 import { motion } from 'motion/react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '../../../content/projects';
 import { Picture, Placeholder } from '../../paper';
 import { BELOW_SM, useMediaQuery } from '../../../hooks/useMediaQuery';
 import s from '../case.module.css';
 
 const n2 = (i: number) => String(i + 1).padStart(2, '0');
+
+/** `n` is the section's running number ("01"); empty sections are skipped and the rest renumber. */
+type SectionProps = { p: Project; n: string };
 
 /** Image if there is one, striped placeholder otherwise. */
 function Shot({ src, alt, label }: { src: string; alt: string; label?: string }) {
@@ -40,6 +43,17 @@ export function TitleMeta({ p }: { p: Project }) {
       <div className={s.titleCol}>
         <h1 className={s.title}>{p.title}</h1>
         <p className={s.summary}>{p.summary}</p>
+        {p.links && p.links.length > 0 && (
+          <ul className={s.links}>
+            {p.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noreferrer" className={s.linkPill}>
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <dl className={s.meta}>
         {rows.map(([k, v, wide]) => (
@@ -57,7 +71,7 @@ export function HeroShot({ p }: { p: Project }) {
   return (
     <div className={s.hero}>
       <div className={s.heroImg}>
-        <Shot src={p.cover} alt={`${p.title} - final UI`} label="[ hero shot - final UI on device ]" />
+        <Shot src={p.cover} alt={`${p.title} - final UI`} label="[ screenshots coming soon ]" />
       </div>
       <div aria-hidden="true" className={s.heroTape} />
       <p className={s.heroNote}>{p.problemOneLiner}</p>
@@ -65,11 +79,11 @@ export function HeroShot({ p }: { p: Project }) {
   );
 }
 
-export function Overview({ p }: { p: Project }) {
+export function Overview({ p, n }: SectionProps) {
   return (
     <section className={s.overview}>
       <div className={`${s.overviewText} ${s.stack16}`}>
-        <span className={s.lbl}>01 - Overview</span>
+        <span className={s.lbl}>{n} - Overview</span>
         <H2 before="The" accent="context" />
         <p className={s.body}>{p.overview}</p>
       </div>
@@ -86,10 +100,10 @@ export function Overview({ p }: { p: Project }) {
   );
 }
 
-export function ProblemGoals({ p }: { p: Project }) {
+export function ProblemGoals({ p, n }: SectionProps) {
   return (
     <section className={s.stack28}>
-      <span className={s.lbl}>02 - Problem &amp; goals</span>
+      <span className={s.lbl}>{n} - Problem &amp; goals</span>
       <H2 before="What we set out" accent="to fix" />
       <p className={s.body} style={{ maxWidth: 760 }}>{p.problem}</p>
       <div className={s.goals}>
@@ -106,20 +120,22 @@ export function ProblemGoals({ p }: { p: Project }) {
 
 const insightTilt = [-1.5, 1, -0.5];
 
-export function Research({ p }: { p: Project }) {
+export function Research({ p, n }: SectionProps) {
+  if (!p.research) return null;
+  const { methods, insights } = p.research;
   return (
     <section className={s.stack28}>
-      <span className={s.lbl}>03 - Research</span>
+      <span className={s.lbl}>{n} - Research</span>
       <div className={s.researchHead}>
         <H2 before="What I" accent="learned" after=" from users" />
         <ul className={s.chips}>
-          {p.research.methods.map((m) => (
+          {methods.map((m) => (
             <li key={m} className={s.chip}>{m}</li>
           ))}
         </ul>
       </div>
       <div className={s.insights}>
-        {p.research.insights.map((t, i) => (
+        {insights.map((t, i) => (
           <div key={t + i} className={s.insight} style={{ transform: `rotate(${insightTilt[i % 3]}deg)` }}>
             <span className={s.lbl}>Insight {n2(i)}</span>
             <span className={s.insightT}>{t}</span>
@@ -132,12 +148,13 @@ export function Research({ p }: { p: Project }) {
 
 const stepTilt = [-3, 2, -1.5, 2.5];
 
-export function Process({ p }: { p: Project }) {
+export function Process({ p, n }: SectionProps) {
   // Phones: max ±2deg so the captions stay readable (HANDOFF §9).
   const tilt = useMediaQuery(BELOW_SM) ? 0.6 : 1;
+  if (!p.process?.length) return null;
   return (
     <section className={s.stack28} style={{ gap: 32 }}>
-      <span className={s.lbl}>04 - Process</span>
+      <span className={s.lbl}>{n} - Process</span>
       <H2 before="How it" accent="came together" />
       <div className={s.steps}>
         {p.process.map((step, i) => (
@@ -163,20 +180,35 @@ export function Process({ p }: { p: Project }) {
   );
 }
 
-export function Solution({ p }: { p: Project }) {
+export function Solution({ p, n }: SectionProps) {
+  if (!p.screens?.length) return null;
   return (
     <section className={s.screens}>
       <div className={s.stack16}>
-        <span className={s.lbl}>05 - Solution</span>
+        <span className={s.lbl}>{n} - Solution</span>
         <H2 before="Key screens & the" accent="why" after=" behind them" />
       </div>
       {p.screens.map((k, i) => (
-        <div key={k.title + i} className={`${s.screen} ${i % 2 ? s.screenFlip : ''}`}>
-          <div className={s.phone}>
-            <div className={s.phoneScreen}>
-              <Shot src={k.image} alt={k.title} />
+        <div
+          key={k.title + i}
+          className={`${s.screen} ${i % 2 ? s.screenFlip : ''} ${k.frame === 'browser' ? s.screenWide : ''}`}
+        >
+          {k.frame === 'browser' ? (
+            <div className={s.browser}>
+              <div aria-hidden="true" className={s.browserBar}>
+                <span /><span /><span />
+              </div>
+              <div className={s.browserScreen}>
+                <Shot src={k.image} alt={k.title} />
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className={s.phone}>
+              <div className={s.phoneScreen}>
+                <Shot src={k.image} alt={k.title} />
+              </div>
+            </div>
+          )}
           <div className={s.screenText}>
             <span aria-hidden="true" className={s.screenN}>{n2(i)}</span>
             <h3 className={s.screenTitle}>{k.title}</h3>
@@ -189,11 +221,36 @@ export function Solution({ p }: { p: Project }) {
   );
 }
 
-export function DesignSystem({ p }: { p: Project }) {
+const decisionTilt = [-1, 0.8, -0.4, 1.2];
+
+export function Decisions({ p, n }: SectionProps) {
+  if (!p.decisions?.length) return null;
+  return (
+    <section className={s.stack28}>
+      <span className={s.lbl}>{n} - Under the hood</span>
+      <H2 before="The" accent="hard parts" />
+      <div
+        className={s.decisions}
+        style={{ '--cols': p.decisions.length === 4 ? 2 : Math.min(p.decisions.length, 3) } as CSSProperties}
+      >
+        {p.decisions.map((d, i) => (
+          <div key={d.title} className={s.decision} style={{ rotate: `${decisionTilt[i % 4]}deg` }}>
+            <span className={s.lbl}>{n2(i)}</span>
+            <h3 className={s.decisionT}>{d.title}</h3>
+            <p className={s.decisionBody}>{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function DesignSystem({ p, n }: SectionProps) {
+  if (!p.designSystem) return null;
   return (
     <section className={s.system}>
       <div className={`${s.systemText} ${s.stack16}`}>
-        <span className={s.lbl}>06 - Design system</span>
+        <span className={s.lbl}>{n} - Design system</span>
         <H2 before="Small" accent="system" after=", big consistency" />
         <p className={s.body}>{p.designSystem.intro}</p>
       </div>
@@ -215,11 +272,13 @@ export function DesignSystem({ p }: { p: Project }) {
   );
 }
 
-export function Results({ p }: { p: Project }) {
+export function Results({ p, n }: SectionProps) {
+  if (!p.results?.length) return null;
+  const [before, accent] = p.resultsTitle ?? ['What', 'changed'];
   return (
     <section className={s.stack28}>
-      <span className={s.lbl}>07 - Results</span>
-      <H2 before="What" accent="changed" />
+      <span className={s.lbl}>{n} - Results</span>
+      <H2 before={before} accent={accent} />
       <div className={s.results}>
         {p.results.map((m, i) => (
           <div key={m.label + i} className={s.result}>
@@ -232,11 +291,11 @@ export function Results({ p }: { p: Project }) {
   );
 }
 
-export function Reflection({ p }: { p: Project }) {
+export function Reflection({ p, n }: SectionProps) {
   return (
     <section className={s.reflection}>
       <div className={s.reflectionHead}>
-        <span className={s.lbl}>08 - Reflection</span>
+        <span className={s.lbl}>{n} - Reflection</span>
         <H2 before="What I'd do" accent="differently" />
       </div>
       <p className={s.reflectionNote}>{p.reflection}</p>

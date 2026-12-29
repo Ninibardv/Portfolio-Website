@@ -94,6 +94,35 @@
   color: var(--ink-soft);
 }
 
+/* GitHub / live-site pills under the summary. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color .2s, color .2s;
+}
+
+.linkPill:hover { background: var(--ink); color: var(--paper); }
+
 .meta {
   flex: 0 1 400px;
   margin: 0;
@@ -122,6 +151,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top; /* screenshots: keep the top of the page */
 }
 
 .heroTape {
@@ -338,7 +368,79 @@
   overflow: hidden;
 }
 
-.phoneScreen img { width: 100%; height: 100%; object-fit: cover; }
+.phoneScreen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* Desktop screenshots: a plain browser window instead of a phone. */
+.screenWide .screenText { flex-basis: 300px; }
+
+.browser {
+  flex: 1 1 560px;
+  min-width: 0;
+  max-width: 760px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 30px 50px -30px rgba(0,0,0,.6);
+}
+
+.browserBar {
+  display: flex;
+  gap: 7px;
+  padding: 12px 16px;
+}
+
+.browserBar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.28);
+}
+
+.browserScreen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper-light);
+}
+
+.browserScreen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* ---------- Under the hood ---------- */
+/* --cols: 2 for four cards (2 × 2), otherwise one row. */
+.decisions {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 28px;
+}
+
+@media (max-width: 899px) {
+  .decisions { grid-template-columns: minmax(0, 1fr); }
+}
+
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 26px 30px;
+  background: var(--paper-light);
+  box-shadow: 0 12px 22px -14px rgba(0,0,0,.35);
+}
+
+.decision .lbl { color: var(--pink-deep); }
+
+.decisionT {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.decisionBody {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
 
 .screenText {
   flex: 1 1 380px;
@@ -526,6 +628,7 @@
   .screen,
   .screenFlip { flex-direction: column; align-items: stretch; gap: 32px; }
   .phone { width: 220px; height: 456px; margin: 0 auto; }
+  .browser { flex: none; width: 100%; max-width: none; }
 }
 
 @media (min-width: 600px) {

@@ -98,7 +98,7 @@ export default function Folder({
               animate={{ y: rise }}
               transition={folderSpring}
             >
-              <Polaroid caption={p.caption} width={p.width} height={p.height} rotate={p.rotate} style={peekShadow} />
+              <Polaroid caption={p.caption} src={p.src} position="top left" width={p.width} height={p.height} rotate={p.rotate} style={peekShadow} />
             </motion.div>
           ))}
           <motion.div

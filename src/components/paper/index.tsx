@@ -97,6 +97,7 @@ export function Polaroid({
   height = 112,
   src,
   alt = '',
+  position,
   className,
   style,
 }: {
@@ -106,6 +107,8 @@ export function Polaroid({
   height?: number;
   src?: string;
   alt?: string;
+  /** object-position for the photo, e.g. 'top' for screenshots. */
+  position?: string;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -115,7 +118,7 @@ export function Polaroid({
       style={{ margin: 0, transform: `rotate(${rotate}deg)`, ...style }}
     >
       {src ? (
-        <Picture src={src} alt={alt} width={width} height={height} style={{ width, height, objectFit: 'cover' }} />
+        <Picture src={src} alt={alt} width={width} height={height} style={{ width, height, objectFit: 'cover', objectPosition: position }} />
       ) : (
         <Placeholder width={width} height={height} />
       )}

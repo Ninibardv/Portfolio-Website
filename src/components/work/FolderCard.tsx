@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 import type { Project } from '../../content/projects';
-import { Placeholder } from '../paper';
+import { Picture, Placeholder } from '../paper';
 import { projectTabId } from '../../motion/layoutIds';
 import { TOUCH, useMediaQuery } from '../../hooks/useMediaQuery';
 import styles from './FolderCard.module.css';
@@ -26,6 +26,7 @@ const pocket: Variants = {
 
 export default function FolderCard({ project }: { project: Project }) {
   const [back, front] = project.colors;
+  const [photo, phone] = project.thumbs ?? ['', ''];
   const touch = useMediaQuery(TOUCH);
   const resting = touch ? 'raised' : 'rest';
 
@@ -45,10 +46,14 @@ export default function FolderCard({ project }: { project: Project }) {
         <motion.div layoutId={projectTabId(project.slug)} className={styles.tab} style={{ backgroundColor: back }} />
 
         <motion.div aria-hidden="true" className={styles.photo} variants={peek(-7)}>
-          <Placeholder width="100%" height="100%" />
+          {photo ? <Picture src={photo} alt="" className={styles.thumb} /> : <Placeholder width="100%" height="100%" />}
         </motion.div>
         <motion.div aria-hidden="true" className={styles.phone} variants={peek(5)}>
-          <Placeholder width="100%" height="100%" className={styles.phoneScreen} />
+          {phone ? (
+            <Picture src={phone} alt="" className={`${styles.thumb} ${styles.phoneScreen}`} />
+          ) : (
+            <Placeholder width="100%" height="100%" className={styles.phoneScreen} />
+          )}
         </motion.div>
         <motion.div aria-hidden="true" className={styles.sticky} variants={peek(-3)}>
           {project.note}
