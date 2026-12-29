@@ -53,7 +53,7 @@ export default function Hero() {
         <motion.div style={ctas}>
           <motion.div className={styles.ctas} variants={revealUp}>
             <a href="#work" className={`${styles.btn} ${styles.btnSolid}`}>{hero.primaryCta}</a>
-            <a href={site.cvPdf} download className={`${styles.btn} ${styles.btnOutline}`}>
+            <a href={site.cvPdf} download={site.cvPdfName} className={`${styles.btn} ${styles.btnOutline}`}>
               {hero.secondaryCta}
             </a>
           </motion.div>

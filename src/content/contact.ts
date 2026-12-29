@@ -63,11 +63,17 @@ export const letter = {
   emailPlaceholder: 'nino@studio.com',
   sentTitle: "Letter's in the mail.",
   sentNote: "thanks - I'll write back soon.",
+  /** No form service set up: the visitor's mail app takes the letter. */
+  handoffTitle: 'Almost posted.',
+  handoffNote: 'your mail app should open with the letter - just press send.',
+  handoffFallback: 'no mail app? write to',
 };
 
 /**
- * Formspree form ID (the part after /f/ in the endpoint), from .env.local:
- *   VITE_FORMSPREE_ID=abcdwxyz
- * Without it the letter opens the visitor's mail app instead.
+ * Where the letter is delivered, from .env.local (or Vercel env vars). Either one works:
+ *   VITE_WEB3FORMS_KEY=xxxxxxxx-xxxx-...   access key from web3forms.com (no account needed)
+ *   VITE_FORMSPREE_ID=abcdwxyz             the part after /f/ in a Formspree endpoint
+ * With neither set, the letter opens the visitor's mail app instead.
  */
+export const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 export const formspreeId = import.meta.env.VITE_FORMSPREE_ID as string | undefined;

@@ -467,10 +467,59 @@
   line-height: 40px;
 }
 
-.envelopeFront {
+.frontWrap {
   position: relative;
   z-index: 3;
   margin-top: -110px;
+}
+
+/* While posting, the letter sliding down is hidden below the envelope's edge. */
+.posting { clip-path: inset(-400px -200px 0 -200px); }
+
+/* Top flap: only shown while it folds down over the letter. */
+.flap {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  transform-origin: 50% 0;
+  /* On the wrapper: a clip-path would cut the shadow off. */
+  filter: drop-shadow(0 6px 5px rgba(120,40,70,.35));
+  pointer-events: none;
+}
+
+.flapFace {
+  position: absolute;
+  inset: 0;
+  background: #F4B3CB;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.wax {
+  position: absolute;
+  z-index: 5;
+  top: 118px;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 32%, #D2588A, var(--pink-deep) 62%, #8E2A55);
+  box-shadow: 0 0 0 5px rgba(178,58,107,.35), 0 8px 14px -6px rgba(60,10,30,.6);
+  pointer-events: none;
+}
+
+.wax svg { width: 26px; height: 24px; }
+.wax path { fill: var(--paper-light); }
+
+.envelopeFront {
+  position: relative;
+  z-index: 3;
   height: 220px;
   box-sizing: border-box;
   padding-bottom: 26px;
@@ -560,9 +609,39 @@
   top: 16px;
   width: 54px;
   height: 64px;
-  border: 3px dotted var(--pink-deep);
+  box-sizing: border-box;
+  padding: 5px;
+  border: 3px dotted var(--paper-light);
   background: var(--paper-light);
+  rotate: 4deg;
 }
+
+.sentStamp svg {
+  width: 100%;
+  height: 100%;
+  padding: 10px 8px;
+  box-sizing: border-box;
+  background: var(--pink);
+  fill: var(--pink-deep);
+}
+
+/* Cancellation waves running off the stamp. */
+.sentPostmark {
+  position: absolute;
+  right: 54px;
+  top: 30px;
+  width: 120px;
+  stroke: var(--ink);
+  stroke-width: 2;
+  opacity: .55;
+}
+
+.sentFallback {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.sentFallback a { color: var(--pink-deep); }
 
 .sentTitle {
   font-family: var(--f-display);

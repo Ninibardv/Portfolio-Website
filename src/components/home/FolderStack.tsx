@@ -193,7 +193,7 @@ export default function FolderStack() {
                 </dl>
                 <div className={styles.fileCtas}>
                   <Link to="/cv" className={`${styles.fileBtn} ${styles.fileBtnDark}`}>Open full CV →</Link>
-                  <a href={site.cvPdf} download className={`${styles.fileBtn} ${styles.fileBtnPink}`}>Download PDF</a>
+                  <a href={site.cvPdf} download={site.cvPdfName} className={`${styles.fileBtn} ${styles.fileBtnPink}`}>Download PDF</a>
                 </div>
               </div>
             </FolderShell>

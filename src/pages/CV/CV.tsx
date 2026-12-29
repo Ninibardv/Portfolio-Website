@@ -84,7 +84,7 @@ export default function CV() {
       <Reveal className={s.cta} amount={0.3}>
         <h2 className={s.ctaTitle}>{cvCta}</h2>
         <div className={s.ctas} style={{ marginTop: 0 }}>
-          <a href={site.cvPdf} download className={`${s.btn} ${s.btnOutline}`}>Download PDF</a>
+          <a href={site.cvPdf} download={site.cvPdfName} className={`${s.btn} ${s.btnOutline}`}>Download PDF</a>
           <Link to="/contact" className={`${s.btn} ${s.btnInk}`}>Let's talk →</Link>
         </div>
       </Reveal>

@@ -40,7 +40,7 @@ export default function FileHeader() {
           </motion.p>
           <motion.p className={s.summary} variants={revealUp}>{cvHeader.summary}</motion.p>
           <motion.div className={s.ctas} variants={revealUp}>
-            <a href={site.cvPdf} download className={`${s.btn} ${s.btnPink}`}>Download CV (PDF)</a>
+            <a href={site.cvPdf} download={site.cvPdfName} className={`${s.btn} ${s.btnPink}`}>Download CV (PDF)</a>
             <Link to="/contact" className={`${s.btn} ${s.btnGhost}`}>Get in touch</Link>
           </motion.div>
         </motion.div>

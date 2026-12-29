@@ -7,6 +7,8 @@ export const site = {
   status: 'Open to work',
   marquee: 'NINI BARDAVELIDZE ✶ PRODUCT DESIGNER ✶ FRONTEND & iOS DEVELOPER ✶',
   cvPdf: '/cv.pdf',
+  /** Name the PDF is saved under. */
+  cvPdfName: 'NiniBardavelidze_CV.pdf',
 };
 
 export const hero = {
