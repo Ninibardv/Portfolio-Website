@@ -7,6 +7,7 @@ import PageShell from '../../components/layout/PageShell';
 import { projectTabId } from '../../motion/layoutIds';
 import {
   Decisions,
+  Gallery,
   DesignSystem,
   HeroShot,
   Overview,
@@ -31,10 +32,11 @@ const SECTIONS: { key: string; C: ComponentType<{ p: Project; n: string }>; has:
   { key: 'research', C: Research, has: (p) => !!p.research },
   { key: 'process', C: Process, has: (p) => !!p.process?.length },
   { key: 'solution', C: Solution, has: (p) => !!p.screens?.length },
+  { key: 'gallery', C: Gallery, has: (p) => !!p.gallery?.length },
   { key: 'decisions', C: Decisions, has: (p) => !!p.decisions?.length },
   { key: 'system', C: DesignSystem, has: (p) => !!p.designSystem },
   { key: 'results', C: Results, has: (p) => !!p.results?.length },
-  { key: 'reflection', C: Reflection, has: () => true },
+  { key: 'reflection', C: Reflection, has: (p) => !!p.reflection },
 ];
 
 export default function CaseStudy() {

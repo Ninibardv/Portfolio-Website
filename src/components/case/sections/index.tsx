@@ -221,6 +221,49 @@ export function Solution({ p, n }: SectionProps) {
   );
 }
 
+export function Gallery({ p, n }: SectionProps) {
+  if (!p.gallery?.length) return null;
+  const wide = p.gallery.filter((g) => g.frame !== 'phone');
+  const phones = p.gallery.filter((g) => g.frame === 'phone');
+  return (
+    <section className={s.stack28}>
+      <span className={s.lbl}>{n} - Gallery</span>
+      <H2 before="A closer" accent="look" />
+      {wide.length > 0 && (
+        <div className={s.gallery}>
+          {wide.map((g) => (
+            <figure key={g.image} className={s.galleryItem}>
+              <div className={s.browser}>
+                <div aria-hidden="true" className={s.browserBar}>
+                  <span /><span /><span />
+                </div>
+                <div className={s.browserScreen}>
+                  <Shot src={g.image} alt={g.caption} />
+                </div>
+              </div>
+              <figcaption className={s.lbl}>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {phones.length > 0 && (
+        <div className={s.galleryPhones}>
+          {phones.map((g) => (
+            <figure key={g.image} className={s.galleryItem}>
+              <div className={`${s.phone} ${s.phoneSmall}`}>
+                <div className={s.phoneScreen}>
+                  <Shot src={g.image} alt={g.caption} />
+                </div>
+              </div>
+              <figcaption className={s.lbl}>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 const decisionTilt = [-1, 0.8, -0.4, 1.2];
 
 export function Decisions({ p, n }: SectionProps) {
@@ -292,6 +335,7 @@ export function Results({ p, n }: SectionProps) {
 }
 
 export function Reflection({ p, n }: SectionProps) {
+  if (!p.reflection) return null;
   return (
     <section className={s.reflection}>
       <div className={s.reflectionHead}>

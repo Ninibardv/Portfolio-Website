@@ -4,7 +4,7 @@
 // Never ship invented metrics.
 
 import type { Category } from './categories';
-import { bloomBlossom, deskform, imageStudio, portfolioSite } from './caseStudies';
+import { bloomBlossom, deskform, designMall, imageStudio, portfolioSite } from './caseStudies';
 
 /** Used by the filter pills on the work grid. */
 export type ProjectKind = 'mobile' | 'web' | 'system' | 'concept';
@@ -60,13 +60,15 @@ export interface Project {
   research?: { methods: string[]; insights: string[] };
   process?: { title: string; image: string }[];
   screens?: ProjectScreen[];
+  /** Extra screenshots in a grid after the key screens. */
+  gallery?: { image: string; caption: string; frame?: 'phone' | 'browser' }[];
   /** Engineering projects: the hard parts and how they were solved. */
   decisions?: { title: string; text: string }[];
   designSystem?: { intro: string; swatches: string[]; type: string };
   results?: { value: string; label: string }[];
   /** Heading for results, e.g. ['In', 'numbers'] for facts rather than outcomes. */
   resultsTitle?: [before: string, accent: string];
-  reflection: string;
+  reflection?: string;
 }
 
 /** Six pastel back/front pairs from the mockup, cycled per category. */
@@ -178,6 +180,7 @@ export const projects: Project[] = [
     ['web', 'Website · 2024', 2024, '[sticky note]'],
     ['concept', 'Concept · 2024', 2024, '[sticky note]'],
   ]),
+  designMall,
   imageStudio,
   deskform,
   portfolioSite,

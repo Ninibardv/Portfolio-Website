@@ -404,6 +404,42 @@
 
 .browserScreen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
+/* ---------- Gallery ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: 36px 28px;
+}
+
+.galleryPhones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 32px 20px;
+  justify-items: center;
+}
+
+.galleryItem {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.galleryItem .browser { flex: none; width: 100%; max-width: none; }
+.galleryPhones .galleryItem { align-items: center; text-align: center; }
+
+.galleryPhones .phoneSmall {
+  margin: 0;
+  width: 150px;
+  height: 312px;
+  padding: 7px;
+  border-radius: 30px;
+}
+
+.galleryPhones .phoneSmall .phoneScreen { border-radius: 24px; }
+
 /* ---------- Under the hood ---------- */
 /* --cols: 2 for four cards (2 × 2), otherwise one row. */
 .decisions {
